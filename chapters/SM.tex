@@ -2,20 +2,21 @@
 \label{chap:theory}
 
 
-This section gives an overview on the Standard Model of Particle Physics with an emphasis
+This section gives an overview on the Standard Model (SM) of particle physics with an emphasis
 on top quark physics.
-While this chapter provides an overview, detailed information on SM physics and event generators can be found in Refs.~\cite{} and~\cite{}, respectively.
+While this chapter provides an overview, detailed information on SM physics can be found in Refs.~\cite{Ellis_Stirling_Webber_1996, Zee2010, black_book_qcd}.
 
-The Standard Model (SM) of particle physics 
+The SM
+%\cite{GLASHOW1961579,PhysRevLett.19.1264,osti_4767615}
 is a Quantum Field Theory that unifies special relativity and quantum mechanics.
 It is currently the most comprehensive theory describing matter and anti matter in the universe.
 
 \section{Elementary particles and fundamental forces}
 
-It classifies all known elementary particles into fermions and bosons.
-Fermions, which carry half-integer spin, are the basic building blocks of matter,
-while bosons, which carry integer spin, act as force carriers to mediate interactions between particles.
-It incorporates three fundamental forces: the electromagnetic force, the weak and strong nuclear force.
+All known elementary particles can be classified into fermions and bosons carrying half-integer or integer spin, respectively.
+Fermions are the basic building blocks of matter,
+while bosons act as force carriers and mediate interactions between particles.
+Figure~\ref{fig:SM:particles} provides an overview of all constituents of the SM.
 
 \begin{figure}
     \centering
@@ -25,64 +26,94 @@ It incorporates three fundamental forces: the electromagnetic force, the weak an
 \end{figure}
 
 Six flavors of quarks can be arranged in three generations.
-Depending on their electrical charge, they are classified as up-type or down-type quarks. In addition to the electrical charge, quarks also carry the color charge $C$ of the strong interaction.
-The second category of fermions are the leptons, which are again arranged in 
-three generations.
+Depending on their electrical charge, they are classified as up-type or down-type quarks. 
+In addition to the electrical charge, quarks also carry the color charge $C$ of the strong interaction.
+The second category of fermions are the leptons. %, which are again arranged in three generations.
 The three electrically charged leptons and the corresponding neutral neutrinos are arranged in three generations as well.
-The neutrinos are assumed to be massless in the SM, although the observation of neutrino oscillations implies they must have a small but non-zero mass, requiring an extension of the SM. 
-All stable matter surrounding us is made from three fermions: the up- and down-quark and the electron.
-An anti-particle exists for every one of the fermions.
+Neutrinos are assumed to be massless in the SM.
+However, it was observed that neutrinos can change their flavor.
+These neutrino oscillations are only possible if a mass difference between the neutrinos exist,
+implying a small, but non-zero mass.
+%, requiring an extension of the SM. 
 
-The interaction between fermions is described by gauge bosons. The gluon is the mediator of the strong force, described by Quantum Chromo Dynamics (QCD). The associated charge is called color charge in the three kinds red, green and blue.
-A crucial property of the strong force is confinement 
-which means that there is no free color charge and quarks can only be measured in bound states.
-This property forces quarks to ``hadronize'' and to be observed only in color-neutral compound particles.
-The strength of the interaction, described by the interaction parameter
+All stable matter surrounding us is made from three fermions: the up- and down-quark and the electron.
+All other particles or compound states built from them are instable and will eventually decay.
+An anti-particle exists for every one of the fermions.
+They are characterized by the opposite electrical charge, but identical mass.
+
+The interaction between fermions is described by gauge bosons. 
+Mathematically a gauge boson arises from requiring that the laws of physics remain invariant (unchanged)
+under certain local symmetry transformations.
+Three fundamental forces are incorporated in the SM: the electromagnetic force, the weak and strong nuclear force.
+
+The gluon is the mediator of the strong force, described by Quantum Chromo Dynamics (QCD).
+The associated charge is called color charge.
+The number of colors is three, typically in the kinds red, green and blue.
+
+The strength of the strong interaction, described by the interaction parameter
 $\alpha_S$ decreases when going to higher energies.
-This so-called asymptotic freedom justifies the approach of perturbation theory at high energies, which are present at collisions at the Large Hadron Collider.
-The SM is renormalizable, which ensures that divergences arising in perturbative calculations are systematically absorbed order by order.
+At high energies which are present at the LHC, quarks can be treated as free particles, a property called asymptotic freedom. 
 Since the gluon itself carries color charge, self-interaction is allowed, either in a three- or four-gluon vertex. Overall, eight gluons exist.
+
+A crucial property of the strong force is confinement,
+which means that there is no free color charge and quarks can only be found in bound states.
+This property forces quarks into color-neutral compound particles called hadrons.
+Two types of hadrons are distinguished, Mesons consisting of a quark and an anti-quark and Baryons consisting of three quarks.
+More exotic combinations consisting of more than three quarks have been observed in recent years~\cite{LHCb_collaboration_2020,Aaij_2021}.
+
+The quark content of proton and neutron are $uud$ and $udd$, respectively,
+held together by strong force. This is a greatly simplified picture.
+The masses of these three quarks account for only a small fraction of the proton mass.
+The remainder arises from the kinetic and binding energy of the quarks and gluons inside the hadron. Quantum fluctuations allow the existence of additional quark-antiquark pairs for short timescales. Gluons, which do not carry mass, can be produced in abundance.
+The distribution of partons in the proton is given by Parton Distribution Functions (PDFs)
+depending on the flavor and the momentum fraction a parton carries.
 
 Electromagnetic and weak interaction can be unified to the electroweak force
 with the weak hypercharge ($Y_W$) and the third component of the weak isospin ($T_3$) as associated charges.
 The electrical charge can be obtained from a linear combination of the two ($Q=T_3+1/2~Y_W$).
 The associated gauge bosons are the charged $W^+$ and $W^-$ bosons, the neutral massive $Z^0$ boson, and the massless photon $\gamma$.
 The photon is the mediator of the electromagnetic force, while the $W$ and $Z$ bosons mediate the weak force.
-The mixing between the $Z^0$ and $\gamma$ arising from electroweak unification is described by the weak mixing angle $\theta_W$ and is governed by the mechanism of spontaneous symmetry breaking.
+A mixing between the $Z^0$ and $\gamma$ arises from electroweak unification.
+It is described by the weak mixing angle $\theta_W$ and is governed by the mechanism of spontaneous symmetry breaking.
 The weak force is the only force in the SM that can mediate flavor changing 
-process, such as $\beta$ decays.
+process, such as radioactive decays.
 The mixing of quarks which relates to the transition probability is given by the
-Cabibbo - Kobayashi - Maskawa (CKM) matrix.
+Cabibbo - Kobayashi - Maskawa (CKM) matrix. The matrix is dominated by its diagonal,
+which means that a \Wboson is more likely to decay into quarks of the same generation
+than into quarks from different generations.
 In addition, the weak force was found to be maximally parity (P) violating.
-As a consequence it only couples to left handed particles (and right-handed antiparticles). The combined Charge - Parity (CP) symmetry is not conserved
+As a consequence it only couples to left-handed particles (spin and momentum are anti-aligned) and right-handed antiparticles (spin and momentum are aligned).
+
+The combined Charge - Parity (CP) symmetry is not conserved
 by the weak interaction. As a consequence, particles may behave slightly differently, when compared to their antiparticles.
 
-Putting the pieces together, the SM is a quantum field theory which can be based on the gauge group $SU(3)_C \times SU(2)_I \times U(1)_Y$.
+Putting the pieces together, the SM is a quantum field theory 
+integrating the strong and the electro-weak force.
+Mathematically, it can be based on the gauge group $SU(3)_C \times SU(2)_I \times U(1)_Y$.
 Each of the symmetries gives rise to a force via its gauge bosons.
 
-The last missing piece of the SM is the scalar Higgs boson with spin 0.
-The Higgs Mechanism was introduced by Higgs and Englert and 
-explains how particles obtain their mass.
-They interact with a scalar Higgs field via Yukawa coupling, where the coupling strength is directly proportional to the particle mass
+The prescription does not yet explain how particles obtain their mass.
+In the SM, this is governed by the Higgs-mechanism~\cite{PhysRevLett.13.508, PhysRevLett.13.321,PhysRevLett.13.585}
+Particles interact with a scalar Higgs field $\phi$ and the potential has the form
 \begin{equation}
-    g = \frac{\sqrt{2}m}{v}.
+    V_H = \mu^2 \phi^\dag \phi + \frac{\lambda^2}{2}(\phi^\dag \phi)^2
+    \label{eq:higgs_potential}
+\end{equation}
+with the mass parameter $\mu^2 < 0$ and the self-interaction parameter $\lambda$.
+The vacuum expectation value $v=2|\mu^2|/\lambda^2$ was measured to be $246~\GeV$.
+The Higgs boson interacts via Yukawa coupling, where the coupling strength $g_Y$ is directly proportional to the particle mass $m$
+\begin{equation}
+    y = \frac{\sqrt{2}m}{v}.
 \end{equation}
 Heavier particles interact therefore more strongly with the Higgs boson.
-The vacuum expectation value $v$ of the Higgs field is measured to be $246~\GeV$,
-and the masses themselves are free parameters of the SM that must be determined experimentally.
-The Higgs boson was discovered at the LHC in 2012, around 50 years after
-it was theorized, with a mass of approximately $125~\GeV$.
+The particle masses themselves are free parameters of the SM that must be determined experimentally.
+
+The Higgs boson with a mass of $125~\GeV$ was discovered at the LHC in 2012, 
+around 50 years after it was theorized.
 A huge success of the SM and precision physics.
 
-The quark content of the proton is in the simplified picture two up quarks and
-one down quark, held together by the strong interaction.
-Interestingly, the masses of these quarks account for only a small fraction of the proton mass; the remainder arises from the kinetic and binding energy of the quarks and gluons inside.
-Quantum fluctuations also allow the existence of additional quark-antiquark pairs for short timescales.
-Gluons, which do not carry mass, can be produced in abundance.
-The distribution describing the momentum fraction carried by the partons in the proton is given by Parton Distribution Functions (PDFs).
 
-
-\subsection{Cross section definition}
+\section{Cross section definition}
 \label{sec:xsec_definition}
 A cross section $\sigma$ is a measure of the probability of a particular interaction occurring between two colliding particles.
 It is given in units of area reflecting the effective interaction region.
@@ -100,38 +131,47 @@ The LHC collides protons, which are composite particles with partons as constitu
 The parton distribution functions (PDFs) $f_{a/h}(x_a, \mu_F)$ give the probability of finding parton $a$ carrying momentum fraction $x_a$ of the parent hadron at factorization scale $\mu_F$.
 The underlying assumption is collinear factorization, stating that cross sections of processes involving initial state hadrons can be factorized 
 into process independent PDFs and the matrix element $\mathcal{M}$ with quasi-free partons in the initial state.
+Quasi-free partons in the initial state is a reasonable assumption at LHC energies.
 %Factorization of the cross section is assumed in this notation.
 %Additionally, the transverse momenta of the initial-state partons are neglected.
 The PDFs are convoluted with the partonic cross section, which consists of the phase-space integral of the squared matrix element $|\mathcal{M}_{ab \to n}|^2$ over the $n$-particle final state $\text{d}\Phi_n$.
 
 \begin{figure}[ht!]
 	\centering
-	\begin{subfigure}[t]{0.4\linewidth}
-		\includegraphics[width=.9\linewidth, page=16]{figures/WbWb/feynman_WbWb.pdf}
-		\caption{\ttbar production in LO.}
+	\begin{subfigure}[t]{0.28\linewidth}
+		\includegraphics[width=.9\linewidth, page=23]{figures/WbWb/feynman_WbWb.pdf}
+		\caption{LO \ttbar production in the $s$~channel.}
 		\label{fig:tt:feynman_LO}
-	\end{subfigure}%\hfill%
-	\begin{subfigure}[t]{0.4\linewidth}
+	\end{subfigure}\hfill%
+	\begin{subfigure}[t]{0.28\linewidth}
+		\includegraphics[width=.9\linewidth, page=24]{figures/WbWb/feynman_WbWb.pdf}
+		\caption{LO \ttbar production in the $t$~channel.}
+		\label{fig:tt:feynman_LO}
+	\end{subfigure}\hfill%
+	\begin{subfigure}[t]{0.28\linewidth}
+		\includegraphics[width=.9\linewidth, page=25]{figures/WbWb/feynman_WbWb.pdf}
+		\caption{LO \ttbar production in the $u$~channel.}
+		\label{fig:tt:feynman_LO}
+	\end{subfigure}\hfill%
+    \\
+	\begin{subfigure}[t]{0.28\linewidth}
 		\includegraphics[width=.9\linewidth, page=17]{figures/WbWb/feynman_WbWb.pdf}
 		\caption{\ttbar production in NLO with one real gluon emission.}
 		\label{fig:tt:feynman_NLO}
-	\end{subfigure}%\hfill% 
-    \\
-	\begin{subfigure}[t]{0.4\linewidth}
+	\end{subfigure}\hfill% 
+	\begin{subfigure}[t]{0.28\linewidth}
 		\includegraphics[width=.9\linewidth, page=18]{figures/WbWb/feynman_WbWb.pdf}
 		\caption{\ttbar production in NNLO with two real gluon emission.}
 		\label{fig:tt:feynman_NNLO_r}
-	\end{subfigure}
-	\begin{subfigure}[t]{0.4\linewidth}
+	\end{subfigure}\hfill%
+	\begin{subfigure}[t]{0.28\linewidth}
 		\includegraphics[width=.9\linewidth, page=19]{figures/WbWb/feynman_WbWb.pdf}
 		\caption{\ttbar production in NNLO with virtual corrections.}
 		\label{fig:tt:feynman_NNLO_v}
-	\end{subfigure}
+	\end{subfigure}\hfill%
 	\caption{
-    Representative Feynman diagrams of \ttbar production.
-    The expansion is in orders of the strong coupling constant $\alpha_S$
-    Higher order corrections can be categorized in real and virtual corrections.
-    Divergencies can occur in diagrams that cancel when the full order is calculated.}
+    Representative Feynman diagrams of \ttbar production from gluon-gluon fusion.
+    Leading-order (LO) and higher order diagrams are shown in the first and second row, respectively.}
 	\label{fig:tt:feynman}
 \end{figure}
 
@@ -143,35 +183,66 @@ A factor is assigned for each propagator, vertex, and external particle, transla
 diagram into a well-defined mathematical expression.
 Combining the expressions yields the amplitude for a given process.
 
-The perturbative expansion is organized by the number of vertices appearing in the diagrams,
-as illustrated in Figure~\ref{fig:tt:feynman}.
+The perturbative expansion is organized by the number of vertices appearing in the diagrams.
+Figure~\ref{fig:tt:feynman} illustrates selected diagrams of top quark pair production
+from gluon-gluon fusion for different orders in perturbation theory.
 The lowest-order for $gg\rightarrow \ttbar$ has two vertices and is of the order $\mathcal{O}(\alpha_s^2)$.
 It is referred to as leading order (LO), since it captures the dominant behavior of the process 
 and involves the minimal number of vertices required. 
-Every topologically distinct diagram of the same order contributes to the total amplitude.
-
+Every topologically distinct diagram of the same order contributes to the total amplitude. The LO diagrams are categorized in channels by introducing the Mandelstam variables $s$, $t$ and $u$. Denoting the momenta of the two gluons with $p_1$ and $p_2$ and the momenta of top and anti top quark with $p_3$ and $p_4$, the variables are defined as
+\begin{align}
+    s &= (p_1 + p_2)^2 = (p_3 + p_4)^2 ,\\
+    t &= (p_1 - p_3)^2 = (p_2 - p_4)^2 ,\\
+    u &= (p_1 - p_4)^2 = (p_2 - p_3)^2.
+\end{align}
+They satisfy the condition
+\begin{equation}
+    s + t + u = m_1^2 +m_2^2 +m_3^2 +m_4^2.
+\end{equation}
 Higher-order corrections are systematically incorporated by including diagrams with additional 
 vertices. Two classes of corrections arise: real corrections, 
-in which an additional parton is radiated in the final state, and virtual corrections, 
+in which additional final state partons are radiated, and virtual corrections, 
 in which loop diagrams contribute.
-Representative diagrams for both are shown in Figure~\ref{fig:tt:feynman} for next-to-leading order (NLO) $\mathcal{O}(\alpha_s^3)$
+Representative diagrams for both are shown in the bottom row of figure~\ref{fig:tt:feynman} for next-to-leading order (NLO) $\mathcal{O}(\alpha_s^3)$
 and next-to-next-to-leading order (NNLO) $\mathcal{O}(\alpha_s^4)$.
 The real and virtual contributions individually may contain infrared and ultraviolet divergences.
-When combined, they cancel, yielding finite, physically meaningful predictions. 
-The number of Feynman diagrams grows rapidly with perturbative order, making a brute-force evaluation of all contributions computationally impractical. https://arxiv.org/pdf/1111.5206
+When all contributions are combined to obtain a complete fixed-order
+calculation, the divergences cancel, yielding finite, physically meaningful predictions. 
+The number of Feynman diagrams grows rapidly with perturbative order, making a brute-force evaluation of all contributions computationally impractical.
+In practice, techniques like the one presented in~\cite{Cascioli_2012} are employed.
 
-Two unphysical scales are introduced in Equation~\eqref{eq:xsec:theo}: the renormalization scale $\mu_R$, at which the strong coupling $\alpha_s$ is evaluated, and the factorization scale $\mu_F$, at which the PDFs are determined. Both scales can be chosen to reflect the hard scale of the process.
-In top quark physics, for example, $\mu_R = \mu_F = m_t$ is a common choice, though dynamical scale definitions are also used.
-Since the scales are an artifact of the perturbative treatment, physical observables should in principle be independent of their choice.
+Two unphysical scales are introduced in equation~\eqref{eq:xsec:theo}: the renormalization scale $\mu_R$, at which the strong coupling $\alpha_s$ is evaluated, and the factorization scale $\mu_F$, at which the PDFs are determined. Both scales can be chosen to reflect the hard scale of the process.
+In top quark physics for example, $\mu_R = \mu_F = m_t$ is a common choice, though dynamical scale definitions are also used.
+Since the scales are an artifact of the perturbative treatment, physical observables should be independent of the scale choice.
 In practice, residual scale dependence remains due to the truncation of the perturbative series at fixed order.
 Each successive order in the perturbative expansion reduces the residual dependence on the scales, improving both the accuracy and the 
 precision of the theoretical prediction.
 The theoretical uncertainty from missing higher orders is typically estimated by
 varying $\mu_R$ and $\mu_F$ by a factor of two around the central value.
 
+Physical quantities, such as the cross section defined in equation~\eqref{eq:xsec:theo}
+should be defined in a fashion such that their actual value is independent of
+the number of soft and collinear partons in the final state.
+This is ensured by introducing a jet function $\mathcal{F}$ in the observable definition~\cite{Catani_1997,Nagy_2003}. 
+The cross section takes the form
+\begin{equation}
+    \text{d}\sigma = d\Phi_n|\mathcal{M}_n|^2\mathcal{F}_n
+\end{equation}
+The jet function is constructed such that
+\begin{align}
+    \mathcal{F}_{n+1}(p_1,\ldots,p_n, p_{n+1}) &\xrightarrow{p_{n+1}\rightarrow 0}
+    \mathcal{F}_n(p_1,\ldots,p_n) \\
+    \mathcal{F}_{n+1}(p_1,\ldots,\lambda p_n, (1-\lambda)p_n) &= \mathcal{F}_n(p_1,\ldots,p_n),
+    \quad \lambda\in[0,1]
+\end{align}
+corresponding to infrared and collinear safety, respectively.
+These properties ensure the cancellation of singularities between real and virtual contributions, making the cross section finite and well-defined.
+
+Chapter~\ref{ch:MC} details how the simulation of of particle collisions at the LHC are performed.
+
 \section{Top quark physics}
 
-In 1973, Kobayashi and Maskawa proposed the existence of a third generation of quarks to account for CP violation observed in kaon decays as a necessary component of the Standard Model's quark mixing structure~\cite{Kobayashi:1973fv}. 
+In 1973, Kobayashi and Maskawa proposed the existence of a third generation of quarks to account for CP violation observed in meson decays with one strange quark as a necessary component of the Standard Model's quark mixing structure~\cite{Kobayashi:1973fv}. 
 The third generation up-type quark, the top quark,
 was finally discovered by the CDF and D0 collaborations at Fermilab in 1995~\cite{TOP-CDF,TOP-D0}.
 Thus, completing the third generation of quarks.
@@ -184,6 +255,24 @@ is shorter than the typical hadronization time, which prevents the formation of 
 
 \begin{figure}[ht!]
     \centering
+    \includegraphics[width=0.5\linewidth]{figures/ATLAS/tt_decay_piechart.png}
+    \caption{Relative fractions of \ttbar decay modes categorized by the \Wboson decay channels.~\cite{TikZ_decaymodes}}
+    \label{fig:tt_decay_summary}
+\end{figure}
+
+The CKM matrix element is $|V_{tb}| = 1.014 \pm 0.029$~\cite{PDG}.
+Therefore, the top quark decays almost exclusively into a
+\Wboson boson and a
+$b$ quark. All other decay modes are heavily suppressed.
+Consequently, final states with a top quark pair (\ttbar) can be categorized by the decay modes of the two \Wboson bosons. The relative contributions are illustrated in figure~\ref{fig:tt_decay_summary}. 
+The all-hadronic channel, in which both
+\Wboson bosons decay into quarks, possesses the largest branching fraction of approximately 46\%. 
+This is followed closely by the single-lepton (or lepton+jets) channel at 44\%, and finally the dilepton channel, 
+which has the smallest contribution of 11\%~\cite{PDG}.
+
+
+\begin{figure}[ht!]
+    \centering
     \includegraphics[width=0.75\linewidth]{figures/ATLAS/tt_xsec_atlas_cms.pdf}
     \caption{Summary of top-quark pair production cross-section measurements from the ATLAS and CMS collaborations as a function of the center-of-mass energy. The data are compared to the NNLO QCD calculation complemented by NNLL resummation. The shaded band indicates theoretical uncertainties. 
     %Both measurements and theory are evaluated at a top-quark mass of $m_t=172.5 \GeV$.
@@ -192,33 +281,15 @@ is shorter than the typical hadronization time, which prevents the formation of 
 \end{figure}
 
 Figure~\ref{fig:tt_xsec_summary} summarizes the measured top quark pair production cross-sections $\sigma_{t\bar{t}}$
-from Tevatron and LHC as a function of center-of-mass energy. The data are compared to NNLO QCD 
-calculations supplemented with NNLL resummation. 
+from Tevatron and LHC as a function of center-of-mass energy. The data are compared to NNLO QCD calculations supplemented with next-to-next-to-leading-log (NNLL) resummation which ensure convergence in the soft and collinear regime.
 
 In proton–proton collisions at
-$\sqrt{s}=13 \TeV$ using 140~fb$^{-1}$ of data collected by the ATLAS experiment (the relevant data set for this thesis), it was measured to be~\cite{ttbar_prod_xsec_dil}
+$\sqrt{s}=13 \TeV$ using data with an integrated luminosity of 140~fb$^{-1}$ collected by the ATLAS experiment (the relevant data set for this thesis), it was measured to be~\cite{ttbar_prod_xsec_dil}
 \begin{equation}
     \sigma_{t\bar{t}} = 829.3 \pm 1.3 \text{(stat)} \pm 8.0 \text{(syst)} \pm 7.3 \text{(lumi)} \pm 1.9 \text{(beam) pb}.
 \end{equation}
 
 
-\begin{figure}[ht!]
-    \centering
-    \includegraphics[width=0.5\linewidth]{figures/ATLAS/tt_decay_piechart.png}
-    \caption{Relative fractions of \ttbar decay modes categorized by the \Wboson decay channels.~\cite{TikZ_decaymodes}}
-    \label{fig:tt_decay_summary}
-\end{figure}
-
-The diagonal CKM matrix element is $|V_{tb}| = 1.014 \pm 0.029$~\cite{PDG}.
-Therefore, the top quark decays almost exclusively into a
-\Wboson boson and a
-$b$ quark, while other decay modes are heavily suppressed.
-Consequently, final states with a top quark pair (\ttbar) can be categorized by the decay modes of the two
-intermediate \Wboson bosons. The relative contributions are illustrated in Figure~\ref{fig:tt_decay_summary}. 
-The all-hadronic channel, in which both
-\Wboson bosons decay into quarks, possesses the largest branching fraction at approximately 46\%. 
-This is followed closely by the single-lepton (or lepton+jets) channel at 44\%, and finally the dilepton channel, 
-which has the smallest contribution of 11\%~\cite{PDG}.
 
 
 \begin{figure}[ht!]
@@ -229,17 +300,53 @@ which has the smallest contribution of 11\%~\cite{PDG}.
     \label{fig:singlet_xsec_summary}
 \end{figure}
 
-Single top quark production cross sections have been measured by both the ATLAS and CMS collaborations $s$-channel, $t$-channel and $tW$ production 
-at various center of mass energies.
-As shown in Figure~\ref{fig:singlet_xsec_summary}, the measurements exhibit excellent agreement with theoretical predictions at NNLO in QCD, 
+Single top quark production cross sections have been measured by both the ATLAS and CMS collaborations A summary of $s$-channel, $t$-channel and $tW$ production 
+at various center of mass energies is shown in figure~\ref{fig:singlet_xsec_summary}.
+The measurements exhibit an excellent agreement with theoretical predictions at NNLO in QCD, 
 as well as with approximate NNLO QCD calculations supplemented by approximate N$^3$LL resummation.
 Of particular interest to this thesis, is the $tW$ production.
 The cross section has been reported by the CMS collaboration at $\sqrt{s}=13 \TeV$~\cite{CMS-TOP-21-010}
 \begin{equation}
     \sigma_{tW} = 79.2 \pm 0.9~\text{(stat)}~^{+7.7}_{-8.0}~\text{(syst)}~\pm 1.2~\text{(lumi) pb}.
 \end{equation}
+A precise determination of the top quark mass is essential for testing the
+overall consistency of the SM and to constrain models that extend the SM.
+The top quark is the heaviest SM particle with a Yukawa coupling of $y_t \approx 1$.
+It has a direct impact on the energy self-corrections of the electro-weak gauge bosons
+via loop corrections. The parameters are connected and over-constrained global electro weak fits.
+serve as a stringent consistency test of the SM~\cite{Erler_2019}.
 
+In the electroweak theory, the ground state of the universe depends on the Higgs field potential
+introduced in equation~\eqref{eq:higgs_potential}. The dominant quantum loop corrections to the Higgs boson self-coupling $\lambda$ involve top quarks,
+shaping the Higgs potential at high energies. The corrections can drive $\lambda^2$ to negative values,
+which would lead to a meta-stable or unstable vacuum~\cite{Elias_Mir_2012,Alekhin_2012}.
+However, this argument assumes that no contributions from physics beyond the Standard Model appear up to the Planck 
+scale~\footnote{The Planck scale $\textsc{O}(10^{19})~\GeV$ describes the energy scale where the
+SM description of physics breaks down and new physics must appear~\cite{Zee2010}.}~\cite{Erler_2019}.
 
+\textit{Direct} measurements are performed in experiments to extract the top quark mass $m_t^{\text{dir.}}$.
+They are based on the kinematic reconstruction of the decay products and the comparison of
+the measured distributions to simulations obtained with multipurpose Monte Carlo event generators (see chapter~\ref{ch:MC}).
+
+From a theoretical point of view, the definition of the mass
+depends on the renormalization scheme~\cite{Hoang_2020}.
+In the past, $m_t^{\text{dir.}}$ was often identified with the top quark pole mass $m_t^\text{pole}$.
+It relies on the notion of the kinematic rest mass of the top quark as a real on-shell particle.
+The definition is analogous to that of the electron mass which is well-defined to all orders in perturbation QED.
+
+However, quarks do not appear as free particles due to the confinement property of QCD.
+The arising irreducible corrections to the pole mass
+are on the order of the QCD scale $\Lambda_\text{QCD}~\approx~200-300~\MeV$~\cite{Erler_2019}.
+With increasing experimental and theoretical precision, a debate arose whether 
+the identification of $m_t^{\text{dir.}}$ with $m_t^\text{pole}$ is
+justified (see~\cite{Hoang_2020} for further references).
+%An alternative way to define the top quark mass is based on the $\overline{\text{MS}}$ scheme,
+%where the mass is running (scale dependent),
+%analogous to a coupling constant which needs to be specified at a given scale.
+
+In the scope of this, thesis the direct top quark mass is measured and it is identified with the
+top mass parameter of the MC simulation $m_t^\text{MC}$.
+The results are presented in chapter~\ref{ch:TopMass}.
 
 \begin{figure}[ht!]
     \centering
@@ -248,10 +355,12 @@ The cross section has been reported by the CMS collaboration at $\sqrt{s}=13 \Te
 with the LHC and Tevatron+LHC $m_t$ combinations.~\cite{ATL-PHYS-PUB-2026-007}}
     \label{fig:topmass_summary}
 \end{figure}
-
-Write something about top quark mass.
-Yukawa coupling
-Implications on stable or meta-stable
+Figure~\ref{fig:topmass_summary} summarizes direct top quark mass measurements
+performed by the ATLAS and CMS collaboration. 
+Combining direct LHC measurements at $\sqrt{s}=7\TeV$ and $\sqrt{s}=8\TeV$ yields~\cite{TOPQ-2019-13}
+\begin{equation*}
+    m_t = 172.52 \pm 0.14~\text{(stat)} \pm 0.30~\text{(syst)} \GeV.
+\end{equation*}
 
 
 \section{The WbWb process in the Standard Model}
