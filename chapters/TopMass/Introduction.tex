@@ -1,4 +1,438 @@
 \chapter{Extraction of the top quark mass}
 \label{ch:TopMass}
 
-Introduce the idea.
+
+
+% ============================================================
+\section{Observable and Input Data}
+% ============================================================
+
+The top quark mass $\mt$ is extracted from unfolded, particle-level
+differential cross section distributions measured in the
+$t\bar{t}$ semi-leptonic channel.
+The fit is performed simultaneously on up to four observables:
+the invariant mass of the selected $b$-jet and lepton $m_{\ell b}$,
+the invariant mass of the $b$-jet and hadronic $W$ boson $m_{Wb}$,
+the invariant mass of the full hadronic top candidate $m_{Wbb\ell}$,
+and the rapidity of the hadronic $W$ boson $y_W$.
+
+Each observable is unfolded to particle level using
+TUnfold~\cite{TUnfold} and the resulting absolute differential
+cross sections $\mathrm{d}\sigma/\mathrm{d}x_k$ in units of pb are
+used as input to the fit.
+No normalisation to unity and no division by bin width is applied.
+The observables are concatenated bin-by-bin into a single data vector
+\begin{equation}
+    \boldsymbol{d} =
+    \begin{pmatrix}
+        \boldsymbol{d}^{(m_{\ell b})} \\
+        \boldsymbol{d}^{(m_{Wb})} \\
+        \boldsymbol{d}^{(m_{Wbb\ell})} \\
+        \boldsymbol{d}^{(y_W)}
+    \end{pmatrix},
+\end{equation}
+where each sub-vector $\boldsymbol{d}^{(k)}$ contains the cross section
+values in all retained bins of observable $k$.
+The outermost bins of some observables are removed to suppress
+edge effects from the unfolding; the retained bin ranges are
+listed in Table~\ref{tab:binranges}.
+
+% ============================================================
+\section{Templates}
+% ============================================================
+
+Signal templates are obtained from Monte Carlo simulations of
+$t\bar{t}$ production generated with the Sherpa\,3 event generator
+at six discrete values of the top quark mass:
+\begin{equation}
+    \dot{m}_{t,j} \in \{169,\;171,\;172.25,\;172.75,\;174,\;176\}
+    \;\text{GeV}.
+\end{equation}
+For each reference mass $\dot{m}_{t,j}$, the same set of observables
+is evaluated and the resulting absolute cross section histograms are
+concatenated in the same order as the data, forming the template
+vector $\boldsymbol{y}_{(j)}$ of dimension $i$ (total number of bins).
+
+The templates are scaled by a constant $k$-factor
+\begin{equation}
+    k = \frac{904}{802},
+\end{equation}
+which accounts for the difference in the total $t\bar{t}$ cross section
+between the data and the nominal MC sample used for the templates.
+The scaled template vectors are assembled into the
+$i \times j$ template matrix
+\begin{equation}
+    Y =
+    \begin{pmatrix}
+        \boldsymbol{y}_{(169)} &
+        \boldsymbol{y}_{(171)} &
+        \boldsymbol{y}_{(172.25)} &
+        \boldsymbol{y}_{(172.75)} &
+        \boldsymbol{y}_{(174)} &
+        \boldsymbol{y}_{(176)}
+    \end{pmatrix},
+\end{equation}
+where $j = 6$ is the number of templates and each column is
+the concatenated cross section prediction at that reference mass.
+
+% ============================================================
+\section{Linear Template Fit --- Statistical Model}
+% ============================================================
+
+The Linear Template Fit~\cite{LTF} provides an analytic solution for
+the best estimator of $\mt$ under the assumption that the model
+depends linearly on the parameter of interest in the vicinity of
+the true value.
+The objective function is a least-squares expression derived from
+Gaussian-distributed data,
+\begin{equation}
+    \chi^2(\mt)
+    = \bigl(\boldsymbol{d} - \boldsymbol{\lambda}(\mt)\bigr)^\mathrm{T}
+      V^{-1}
+      \bigl(\boldsymbol{d} - \boldsymbol{\lambda}(\mt)\bigr),
+\end{equation}
+where $\boldsymbol{\lambda}(\mt)$ is the physics model,
+$\boldsymbol{d}$ is the data vector, and $V$ is the full
+covariance matrix of the data.
+The best estimator $\mthat$ minimises $\chi^2$.
+
+% ============================================================
+\section{Linearisation of the Model}
+% ============================================================
+
+Since $\boldsymbol{\lambda}(\mt)$ is only available at the six
+discrete reference values $\dot{m}_{t,j}$, it is approximated
+in each bin $i$ by a straight line:
+\begin{equation}
+    \lambda_i(\mt) \approx \theta_0^{(i)} + \theta_1^{(i)}\,\mt.
+\end{equation}
+The regression coefficients $\theta_0^{(i)}$ and $\theta_1^{(i)}$
+are determined simultaneously for all bins using an unweighted
+linear regression over the templates.
+The regression is set up through the $j \times 2$ design matrix
+\begin{equation}
+    M =
+    \begin{pmatrix}
+        1 & \dot{m}_{t,1} \\
+        \vdots & \vdots \\
+        1 & \dot{m}_{t,j}
+    \end{pmatrix}
+    =
+    \begin{pmatrix}
+        1 & 169    \\
+        1 & 171    \\
+        1 & 172.25 \\
+        1 & 172.75 \\
+        1 & 174    \\
+        1 & 176
+    \end{pmatrix},
+\end{equation}
+whose Moore--Penrose pseudoinverse is
+\begin{equation}
+    M^+ = (M^\mathrm{T} M)^{-1} M^\mathrm{T}.
+\end{equation}
+The unweighted regression is justified because all templates are
+generated with the same MC methodology and comparable statistical
+precision, so the per-bin regression weights are approximately
+equal and cancel in the pseudoinverse.
+Decomposing $M^+$ into two row vectors,
+\begin{equation}
+    M^+ =:
+    \begin{pmatrix}
+        \bar{\boldsymbol{m}}^\mathrm{T} \\
+        \tilde{\boldsymbol{m}}^\mathrm{T}
+    \end{pmatrix},
+\end{equation}
+the linearised model in all bins simultaneously is
+\begin{equation}
+    \boldsymbol{\lambda}(\mt)
+    \approx \hat{\mathbf{y}}(\mt)
+    = Y\bar{\boldsymbol{m}} + Y\tilde{\boldsymbol{m}}\,\mt,
+    \label{eq:linearised_model}
+\end{equation}
+where $Y\bar{\boldsymbol{m}}$ is the intercept vector and
+$Y\tilde{\boldsymbol{m}}$ is the slope vector of the linearised
+model in each bin.
+
+% ============================================================
+\section{Best Estimator}
+% ============================================================
+
+Substituting the linearised model~\eqref{eq:linearised_model}
+into the $\chi^2$ expression yields a quadratic function of $\mt$,
+whose minimum is found analytically from the stationary condition
+$\partial\chi^2/\partial\mt = 0$.
+Defining the solution matrix
+\begin{equation}
+    F =
+    \frac{(Y\tilde{\boldsymbol{m}})^\mathrm{T}\,W}
+         {(Y\tilde{\boldsymbol{m}})^\mathrm{T}\,W\,Y\tilde{\boldsymbol{m}}},
+    \qquad W = V^{-1},
+\end{equation}
+the master formula of the Linear Template Fit gives the best estimator as
+\begin{equation}
+    \boxed{
+    \mthat = F\bigl(\boldsymbol{d} - Y\bar{\boldsymbol{m}}\bigr).
+    }
+    \label{eq:master}
+\end{equation}
+The quantity $(\boldsymbol{d} - Y\bar{\boldsymbol{m}})$ is the
+residual between the data and the constant part of the linearised
+model; $F$ projects this residual onto the best-fit value of $\mt$.
+The variance of the best estimator follows from linear error
+propagation,
+\begin{equation}
+    \sigma_{\mthat}^2 = F\,V\,F^\mathrm{T}
+    = \bigl[(Y\tilde{\boldsymbol{m}})^\mathrm{T}\,W\,Y\tilde{\boldsymbol{m}}\bigr]^{-1},
+\end{equation}
+and is independent of the data values, being fully determined
+by the template shapes, reference masses, and covariance matrix.
+
+% ============================================================
+\section{Nuisance Parameters and Systematic Uncertainties}
+% ============================================================
+
+Systematic uncertainties are incorporated into the fit through
+nuisance parameters $\epsilon_l$, one per uncertainty source $l$.
+Each source is parameterised by a shift vector $\mathbf{s}_{(l)}$,
+which modifies the model prediction.
+The generalised $\chi^2$ including nuisance parameters is
+\begin{equation}
+    \chi^2(\mt, \boldsymbol{\epsilon})
+    = \Bigl(\boldsymbol{d}
+            - \hat{\mathbf{y}}(\mt)
+            - \sum_l \epsilon_l\,\mathbf{s}_{(l)}
+      \Bigr)^\mathrm{T}
+      \mathbb{W}
+      \Bigl(\boldsymbol{d}
+            - \hat{\mathbf{y}}(\mt)
+            - \sum_l \epsilon_l\,\mathbf{s}_{(l)}
+      \Bigr)
+    + \sum_l \epsilon_l^2,
+    \label{eq:chi2_nuisance}
+\end{equation}
+where $\mathbb{W} = \mathbb{V}^{-1}$ is the inverse of the covariance
+matrix $\mathbb{V}$ not including the fully correlated uncertainties,
+and the penalty term $\sum_l \epsilon_l^2$ constrains each nuisance
+parameter to its prior of zero with unit width.
+The combined best estimators of $\mt$ and all nuisance parameters
+$\hat{\boldsymbol{\epsilon}}$ are obtained from a single matrix
+equation~\cite{LTF}:
+\begin{equation}
+    \begin{pmatrix} \mthat \\ \hat{\boldsymbol{\epsilon}} \end{pmatrix}
+    = \mathcal{F}\bigl(\boldsymbol{d} - Y\bar{\boldsymbol{m}}\bigr),
+    \label{eq:master_nuisance}
+\end{equation}
+where the generalised solution matrix $\mathcal{F}$ is
+\begin{equation}
+    \mathcal{F} = \mathcal{D}^{-1}
+    \begin{pmatrix} Y\tilde{\boldsymbol{m}} & S \end{pmatrix}^\mathrm{T}
+    \mathbb{W},
+    \qquad
+    \mathcal{D} =
+    \begin{pmatrix} Y\tilde{\boldsymbol{m}} & S \end{pmatrix}^\mathrm{T}
+    \mathbb{W}
+    \begin{pmatrix} Y\tilde{\boldsymbol{m}} & S \end{pmatrix}
+    +
+    \begin{pmatrix} 0 & 0 \\ 0 & \mathbf{1}_l \end{pmatrix},
+\end{equation}
+with $S = \bigl(\mathbf{s}_{(1)}\;\cdots\;\mathbf{s}_{(l)}\bigr)$
+the matrix of shift vectors, and $\mathbf{1}_l$ the $l\times l$
+identity matrix.
+The uncertainty on $\mthat$ from each source is propagated as
+\begin{equation}
+    \sigma_{\mthat}^{(l)} = \mathcal{F}_1\,\mathbf{s}_{(l)},
+\end{equation}
+where $\mathcal{F}_1$ denotes the first row of $\mathcal{F}$,
+corresponding to $\mt$.
+
+% ============================================================
+\section{Construction of the Shift Vectors}
+% ============================================================
+
+Each experimental systematic uncertainty $l$ is evaluated by
+comparing the unfolded cross section distributions obtained with
+the nominal detector calibration and with the calibration varied
+by $+1$ standard deviation.
+The relative shift in bin $i$ is
+\begin{equation}
+    s_{(l),i}
+    = \frac{d_i^{\,\mathrm{up}} - d_i^{\,\mathrm{nom}}}{d_i^{\,\mathrm{nom}}},
+    \label{eq:shift_relative}
+\end{equation}
+where $d_i^{\,\mathrm{up}}$ and $d_i^{\,\mathrm{nom}}$ are the
+unfolded cross section in bin $i$ under the upward variation and
+the nominal calibration, respectively.
+Symmetric uncertainties are assumed, so only the upward variation
+enters the fit.
+Each shift vector $\mathbf{s}_{(l)}$ is assumed to be fully
+correlated across all bins of all fitted observables ($\rho=1$),
+reflecting the fact that a single underlying calibration parameter
+shifts all bins coherently.
+The down variation is also computed and passed to the fit as an
+external (non-fitted) uncertainty, which allows a post-fit
+comparison to verify the symmetry assumption.
+
+The statistical uncertainty of the unfolded data ($\mathrm{STAT\_MC}$)
+arising from the limited size of the MC samples used in the unfolding
+is treated differently.
+Here the shift in each bin is a pre-computed relative uncertainty
+$\sigma_i^{\mathrm{MC}}/d_i$, and bins are treated as fully
+uncorrelated ($\rho = 0$), consistent with the independent
+fluctuations of different MC events.
+
+% ============================================================
+\section{Statistical Covariance Matrix of the Data}
+% ============================================================
+
+The statistical uncertainty of the unfolded data is described by
+a full covariance matrix $V_{\mathrm{stat}}$, which is obtained
+directly from TUnfold~\cite{TUnfold} for each observable.
+For a single observable, the diagonal elements are the squared
+statistical uncertainties of the unfolded cross section in each
+bin, while the off-diagonal elements encode the bin-to-bin
+correlations introduced by the unfolding procedure.
+
+When multiple observables are fitted simultaneously, the
+block-diagonal structure is extended with off-diagonal blocks
+that encode the cross-observable statistical correlations.
+These correlations arise because the same data events contribute
+to the distributions of all observables.
+For observables $k$ and $k'$, the off-diagonal block element
+$(i,j)$ is estimated from detector-level distributions:
+\begin{equation}
+    \bigl[V_{\mathrm{stat}}\bigr]_{ik,\,jk'}
+    = \rho_{ij}^{\mathrm{det}}\,
+      \sigma_i^{\mathrm{unf},k}\,
+      \sigma_j^{\mathrm{unf},k'},
+    \label{eq:offdiag_cov}
+\end{equation}
+where $\sigma_i^{\mathrm{unf},k}$ is the statistical uncertainty
+of the unfolded cross section in bin $i$ of observable $k$, and
+$\rho_{ij}^{\mathrm{det}}$ is the correlation coefficient measured
+at detector level.
+This approximation transfers the detector-level correlation
+structure to the unfolded level using the unfolded uncertainties
+as the relevant scale.
+The full combined covariance matrix $V_{\mathrm{stat}}$ of
+dimension $i \times i$ (total bins across all observables) is
+passed to the LTF as the data statistical uncertainty and
+enters the fit as a constrained uncertainty.
+
+% ============================================================
+\section{Template Uncertainties}
+% ============================================================
+
+In addition to uncertainties on the data, theoretical modelling
+uncertainties on the templates are accounted for.
+These include parton shower variations (PS), strong coupling
+variations ($\alpha_s$), initial- and final-state radiation
+variations (ISR, FSR), $h_{\mathrm{damp}}$ variations, parton
+distribution function uncertainties (PDF4LHC, 30 eigenvectors),
+colour reconnection models, $b$-quark fragmentation, and
+alternative event generators.
+For each such source $l$ and each bin $i$, an absolute shift
+$\Delta Y_{ij}$ is computed as the difference between the
+template value under the variation and the nominal template,
+multiplied by the bin width to convert from differential
+to absolute cross section units:
+\begin{equation}
+    \Delta Y_{ij}
+    = \Delta\!\left(\frac{\mathrm{d}\sigma}{\mathrm{d}x}\right)_{\!\!ij}
+      \cdot \Delta x_i,
+\end{equation}
+where $\Delta x_i$ is the width of bin $i$.
+The same shift vector is applied to all six template mass values,
+reflecting the assumption that these theoretical uncertainties
+on the template shape are independent of $\mt$.
+Each template uncertainty is treated as fully correlated across
+all bins ($\rho=1$) and is propagated to the best estimator via
+eq.~\eqref{eq:master_nuisance}.
+The resulting uncertainty on $\mthat$ is obtained from
+eq.~(45) of Ref.~\cite{LTF}.
+
+% ============================================================
+\section{Normalisation Uncertainty}
+% ============================================================
+
+An unconstrained normalisation uncertainty of 0.1\% is added
+uniformly to all bins.
+This effectively removes the sensitivity of the fit to the
+overall normalisation of the templates relative to the data,
+giving the fit a free degree of freedom in the total cross
+section.
+Since it is unconstrained, the penalty term $\epsilon_l^2$
+in eq.~\eqref{eq:chi2_nuisance} is absent for this source,
+and the data provide no constraint on the corresponding
+nuisance parameter.
+The precise value of this uncertainty does not affect the
+fit result, as long as it is small enough not to absorb
+genuine shape information.
+
+% ============================================================
+\section{External Uncertainties}
+% ============================================================
+
+Several pre-computed uncertainty envelopes
+($\mathrm{FULL\_SYS\_SUM}$, $\mathrm{TOTAL}$, etc.)
+are passed to the fit as external uncertainties.
+These do not enter the $\chi^2$ minimisation and are not
+associated with nuisance parameters.
+Instead, they are propagated to the fit result after the
+minimisation using
+\begin{equation}
+    \sigma_{\mthat}^{(\mathrm{ext},l)}
+    = \mathcal{F}_1\,\mathbf{s}_{(l)}^{\mathrm{ext}},
+\end{equation}
+allowing a comparison between the LTF-propagated total
+uncertainty and the pre-computed envelopes.
+
+% ============================================================
+\section{Gaussian Uncertainty Mode}
+% ============================================================
+
+The fit is configured to use Gaussian (absolute) uncertainties,
+i.e.\ \texttt{UseLogNormalUncertainties(false)}.
+In this mode the standard formulation of the Linear Template Fit
+applies, with the $\chi^2$ expression of eq.~\eqref{eq:chi2_nuisance}.
+The effect of switching to log-normal uncertainties is small for
+this analysis, as the relative uncertainties are well below 20\%
+in all bins, where the two distributions become similar.
+
+% ============================================================
+\section*{Summary of Notation}
+% ============================================================
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lll}
+\toprule
+Symbol & Dimension & Meaning \\
+\midrule
+$\boldsymbol{d}$ & $i \times 1$ & Concatenated unfolded data vector \\
+$\mt$ & scalar & Top quark mass (parameter of interest) \\
+$\dot{m}_{t,j}$ & scalar & Reference mass of $j$-th template \\
+$\boldsymbol{y}_{(j)}$ & $i \times 1$ & Template histogram at $\dot{m}_{t,j}$ \\
+$Y$ & $i \times j$ & Template matrix \\
+$M$ & $j \times 2$ & Regression design matrix \\
+$M^+$ & $2 \times j$ & Moore--Penrose pseudoinverse of $M$ \\
+$\bar{\boldsymbol{m}}$ & $j \times 1$ & First row of $M^{+\mathrm{T}}$ (intercept weights) \\
+$\tilde{\boldsymbol{m}}$ & $j \times 1$ & Second row of $M^{+\mathrm{T}}$ (slope weights) \\
+$V$, $W = V^{-1}$ & $i \times i$ & Data covariance matrix and its inverse \\
+$\mathbb{V}$, $\mathbb{W} = \mathbb{V}^{-1}$ & $i \times i$ & Covariance matrix excluding correlated shifts \\
+$F$ & $1 \times i$ & LTF solution matrix (no nuisance parameters) \\
+$\mathcal{F}$ & $(1{+}l) \times i$ & Generalised solution matrix (with nuisance parameters) \\
+$\mathbf{s}_{(l)}$ & $i \times 1$ & Shift vector of systematic uncertainty $l$ \\
+$S$ & $i \times l$ & Matrix of all shift vectors \\
+$\epsilon_l$ & scalar & Nuisance parameter for uncertainty $l$ \\
+$\mthat$ & scalar & Best estimator of $\mt$ \\
+$\sigma_{\mthat}$ & scalar & Uncertainty on best estimator \\
+$i$ & --- & Total number of bins across all observables \\
+$j = 6$ & --- & Number of templates \\
+$l$ & --- & Number of systematic uncertainty sources \\
+\bottomrule
+\end{tabular}
+\caption{Summary of notation used in the Linear Template Fit description.}
+\label{tab:notation}
+\end{table}
+
