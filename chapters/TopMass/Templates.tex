@@ -1,4 +1,303 @@
-\section{Templates for the fit}
+% ============================================================
+\section{Top mass templates}
+% ============================================================
 \label{sec:Templates}
 
-Production of the templates.
+The templates for the fit are produced from ATLAS EVNT files with a Rivet routine
+which rebuilds the analysis chain. The results are particle level cross section
+distributions with the same object and observable definition and binning of the 
+distributions.
+The signal templates are obtained from MC simulations of
+\ttbar+\tW production generated with the \textsc{Powheg+Pythia}~8 event generator
+at six discrete values of the top quark mass:
+\begin{equation}
+    \dot{m}_{t,j} \in \{169,\;171,\;172,\;172.25,\;172.75,\;173,\;174,\;176\}
+    \;\text{GeV}.
+\end{equation}
+For each reference mass $\dot{m}_{t,j}$, the same set of observables
+is evaluated and the resulting absolute cross section histograms
+%are
+%concatenated in the same order as the data, 
+form the template
+vector $\boldsymbol{y}_{(j)}$ of dimension $i$.
+
+In accordance to the treatment of the nominal \ttbar samples, the mass-varied samples are scaled by a global
+factor to reweight them to the NNLO+NLL inclusive cross section.
+The scaled \ttbar samples are combined with the corresponding \tW sample.
+The total cross sections and scale factors of the templates are summarized in table~\ref{tab:template_xsec}.
+
+The templates are scaled by a constant $k$-factor
+\begin{equation}
+    k = \frac{904}{802},
+\end{equation}
+which accounts for the difference in the total $t\bar{t}$ cross section
+between the data and the nominal MC sample used for the templates.
+
+\begin{table}[]
+    \centering
+    \caption{Summary of the total \ttbar and \tW cross sections for the 8 templates with varied top mass.
+    The NNLO $k$-factor is applied to the \ttbar samples before combining them with the \tW samples.
+    The last column lists the total cross section of the respective templates.}
+    \begin{tabular}{ccccc}
+        \hspace{1pt}\\
+        \toprule
+        $\dot{m}_t$ [GeV] & $\sigma_{\ttbar}$ [pb] & $\sigma_{\tW}$ [pb] & $k$-factor & $\sigma_\text{tot.}$ [pb]\\
+        \midrule
+            169	    & 436	& 76.0 & 1.143 & 575 \\
+            171	    & 413   & 73.7 & 1.143 & 546 \\
+            172	    & 402	& 72.5 & 1.143 & 532 \\
+            172.25	& 399   & 72.3 & 1.143 & 529 \\
+            172.75	& 394	& 71.7 & 1.143 & 522 \\
+            173	    & 391	& 71.4 & 1.143 & 519 \\
+            174	    & 381	& 70.3 & 1.142 & 506 \\
+            176	    & 361	& 68.2 & 1.142 & 481 \\
+        \bottomrule
+    \end{tabular}
+    \label{tab:template_xsec}
+\end{table}
+
+
+The scaled template vectors are assembled into the
+$i \times j$ template matrix where $j = 8$ is the number of templates and each column is
+the cross section prediction in a bin $i$ at that reference mass.
+
+\begin{equation}
+    Y =
+    \begin{pmatrix}
+        \boldsymbol{y}_{(169)} &
+        \boldsymbol{y}_{(171)} &
+        \boldsymbol{y}_{(172)} &
+        \boldsymbol{y}_{(172.25)} &
+        \boldsymbol{y}_{(172.75)} &
+        \boldsymbol{y}_{(173)} &
+        \boldsymbol{y}_{(174)} &
+        \boldsymbol{y}_{(176)}
+    \end{pmatrix},
+\end{equation}
+
+
+
+
+
+% ============================================================
+\section{Input data and treatment of uncertainties}
+% ============================================================
+The measured differential cross sections presented in section ...
+enter the fit in units of pb without dividing by the bin width.
+The number of bins $i$ entering the fit defines the dimension of the data vector $\boldsymbol{d}$.
+The fit setup is flexible and allows to exclude individual bins at the edges of the phase space
+where modeling uncertainties can become large.
+A simultaneous fit of bins across observables (e.g. $m_{bl}$ and $m_{bW}$) is also possible.
+Previous publications have shown that a combined fit can constrain uncertainty sources, leading to an
+overall reduced uncertainty on the top quark mass~\cite{CMS-TOP-20-008}.
+The data vector entering the fit simply concatenates the individual vectors $\boldsymbol{d}_1$ and $\boldsymbol{d}_2$ of observables 1 and 2
+\begin{equation}
+    \boldsymbol{d} =
+    \begin{pmatrix}
+        \boldsymbol{d}_{1} \\
+        \boldsymbol{d}_{2}
+    \end{pmatrix}.
+\end{equation}
+
+
+\subsection{Statistical correlations in the data}
+The statistical covariance matrix of the unfolded data is
+obtained from the unfolding.
+The matrix is not diagonal, since the unfolding introduces non-trivial 
+correlations between bins.
+%Off-diagonal elements encode the bin-to-bin
+%correlations introduced by the unfolding procedure.
+All observables are measured from the same dataset.
+Therefore, a simultaneous fit of multiple observables needs to account for statistical correlations between bins of different observables 
+The combined statistical covariance matrix of two observables
+has the block structure
+\begin{equation}
+    V =
+    \begin{pmatrix}
+        V_{11} & V_{12} \\
+        V_{12}^\mathrm{T} & V_{22}
+    \end{pmatrix},
+\end{equation}
+where $V_{11}$ ($n_1 \times n_1$) and $V_{22}$ ($n_2 \times n_2$)
+are the covariance matrices of the individual observables
+Their diagonal elements are $[V_{kk}]_{ii} = (\sigma_k^i)^2$,
+where $\sigma_k^i$ is the statistical uncertainty of the unfolded
+cross section in bin $i$ of observable $k$.
+%Off-diagonal elements of $V_{11}$ and $V_{22}$ arise because the
+%unfolding redistributes statistical fluctuations across bins,
+%particularly in the presence of regularisation.
+The off-diagonal block $V_{12}$ ($n_1 \times n_2$) encodes the
+cross-observable correlations since both observables are measured from the same data.
+Since the observables are unfolded independently, the coefficients are not known on particle level.
+They are instead approximated by transferring the
+correlation structure measured at detector level to particle level:
+\begin{equation}
+    [V_{12}]_{ij} = \rho_{ij}\,\sigma_1^i\,\sigma_2^j,
+\end{equation}
+where $\rho_{ij}$ is the correlation coefficient between bin $i$
+of observable 1 and bin $j$ of observable 2 measured on detector
+level, and $\sigma_k^i$ are the unfolded statistical uncertainties.
+This approximation assumes that the correlation structure is
+preserved by the unfolding.
+
+
+% ============================================================
+\section{Systematic uncertainties}
+% ============================================================
+The measured data are associated with an extensive set of
+uncertainties as detailed in section ...
+Every component is propagated to the unfolded cross section level
+individually. They are considered to be fully correlated between
+neighboring bins and are propagated through the fit with
+equation~\eqref{eq:fit_sys_final}.
+A nuisance parameter is introduced for each uncertainty source.
+Table~\ref{tab:nuisance_parameters_sys} provides a summary of all correlated uncertainties considered in the fit.
+
+\input{chapters/TopMass/fit_nuisance_params}
+
+% ============================================================
+\section{Modeling uncertainties}
+% ============================================================
+
+In addition to uncertainties on the data, theoretical modeling
+uncertainties on the templates are accounted for.
+These include parton shower variations (PS), strong coupling
+variations ($\alpha_s$), initial- and final-state radiation
+variations (ISR, FSR), $h_{\mathrm{damp}}$ variations, 
+PDF uncertainties,
+color reconnection models, $b$-quark fragmentation, and
+alternative event generators.
+For each such source $l$ and each bin $i$, an absolute shift
+$\Delta Y_{ij}$ is computed as the difference between the
+template value under the variation and the nominal template.
+
+The same shift vector is applied to all template mass values,
+reflecting the assumption that these modeling uncertainties
+are independent of $\mt$.
+Each template uncertainty is treated as fully correlated across
+all bins and is propagated to the best estimator via
+eq.~\eqref{eq:fit_sys_final}.
+The fit treats the sources as \textit{unconstrained}.
+They do not enter the solution matrix $\mathcal{F}$ in
+eq.~\eqref{eq:solution_matrix} and not nuisance parameter
+is introduced, since these uncertainties cannot be constrained 
+by the data.
+
+
+Recommendations are given in ref.~\cite{} and table summarizes all
+considered modeling uncertainties.
+
+Scale uncertainties
+
+The dependence on the scheme is thus an artifact of truncating the
+series at a finite order. In the scale-variation approach, the residual scheme differences
+are then exploited to provide an estimate of the theory uncertainty
+
+cannot be interpreted as a fully correlated
+uncertainty like the variation due to an ordinary parameter whose uncertainty is being
+propagated. In other words, Eq. (2.7) does not provide a correct parameterization of the x
+dependence of the missing higher-order terms, which however would be necessary to obtain
+the correct theory correlation structure in x
+
+considering a variety of different variations of all relevant scales in some fashion to obtain
+a variety of different results f˜k (x). The uncertainty estimate is then obtained by taking
+the envelope over all variations
+This is where we run afoul of the fundamental lack of correlations in the scale-variation
+approach.
+Since the underlying scales are unphysical
+parameters, the resulting variations ∆fk (x) do not correspond to well-defined fully cor-
+related uncertainty components or sources. Rather they merely provide different ways to
+probe the possible size of the total theory uncertainty. This is exactly why we take their
+envelope instead of adding them in quadrature.
+they do not correspond to well-defined uncertainty components
+Therefore, scanning over scale variations does not provide the necessary breakdown of the
+total uncertainty into uncertainty components
+
+\begin{table}[h]
+    \centering
+    \caption{Study on the propagation of scale uncertainties. The first and second column compare the direct propagation with the LTF formalism to an alternative approach where the uncertainties are removed from the fit and the fit is repeated with systematically shifted data. The uncertainties are obtained from fitting the $m_{bl}$ distribution.}
+    \begin{tabular}{ccc}
+        \hspace{1pt}\\
+        \toprule
+        $\sigma_\text{dir.}$ & $\sigma_\text{refit}$ & $\frac{ \sigma_\text{dir.}-\sigma_\text{refit}}{\sigma_\text{dir.}}$ \\ \midrule
+         -0.13 & -0.15 & -0.15 \\
+         -0.28 & -0.33 & -0.18 \\
+         -0.78 & -0.97 & -0.24 \\
+         -1.09 & -1.40 & -0.28 \\
+         -1.56 & -2.08 & -0.33 \\
+         -1.71 & -2.32 & -0.36 \\
+         \bottomrule
+    \end{tabular}
+    \label{tab:study_scale_mbl}
+\end{table}
+
+\begin{table}[h]
+    \centering
+    \caption{Study on the propagation of scale uncertainties. The first and second column compare the direct propagation with the LTF formalism to an alternative approach where the uncertainties are removed from the fit and the fit is repeated with systematically shifted data.
+    The uncertainties are obtained from fitting the simultaneous fit of the four observbles $m_{bl}$, $m_{bW}$, $m(Wbbl)$ and $y(W)$.}
+    \begin{tabular}{ccc}
+        \hspace{1pt}\\
+        \toprule
+        $\sigma_\text{dir.}$ & $\sigma_\text{refit}$ & $\frac{ \sigma_\text{dir.}-\sigma_\text{refit}}{\sigma_\text{dir.}}$ \\ \midrule
+        -0,02   & -0,10	& -4.00 \\
+        0,03	& -0,04	& 2,33 \\
+        0,05	& 0	    & 1 \\
+        0,03	& 0,03	& 0 \\
+         0	   & 0,04  & - \\
+        -0,03   & 0,03	& 2 \\
+         \bottomrule
+    \end{tabular}
+    \label{tab:study_scale_mbl_mbw_y_ptw}
+\end{table}
+
+\input{chapters/TopMass/fit_modeling_parameters}
+
+
+% ============================================================
+\section{Normalisation Uncertainty}
+% ============================================================
+
+An unconstrained normalisation uncertainty of 0.1\% is added
+uniformly to all bins.
+This effectively removes the sensitivity of the fit to the
+overall normalisation of the templates relative to the data,
+giving the fit a free degree of freedom in the total cross
+section.
+Since it is unconstrained, the penalty term $\epsilon_l^2$
+in eq.~\eqref{eq:chi2_nuisance} is absent for this source,
+and the data provide no constraint on the corresponding
+nuisance parameter.
+The precise value of this uncertainty does not affect the
+fit result, as long as it is small enough not to absorb
+genuine shape information.
+
+% ============================================================
+\section{External Uncertainties}
+% ============================================================
+
+Several pre-computed uncertainty envelopes
+($\mathrm{FULL\_SYS\_SUM}$, $\mathrm{TOTAL}$, etc.)
+are passed to the fit as external uncertainties.
+These do not enter the $\chi^2$ minimisation and are not
+associated with nuisance parameters.
+Instead, they are propagated to the fit result after the
+minimisation using
+\begin{equation}
+    \sigma_{\mthat}^{(\mathrm{ext},l)}
+    = \mathcal{F}_1\,\mathbf{s}_{(l)}^{\mathrm{ext}},
+\end{equation}
+allowing a comparison between the LTF-propagated total
+uncertainty and the pre-computed envelopes.
+
+%% ============================================================
+%\section{Gaussian Uncertainty Mode}
+%% ============================================================
+%
+%The fit is configured to use Gaussian (absolute) uncertainties,
+%i.e.\ \texttt{UseLogNormalUncertainties(false)}.
+%In this mode the standard formulation of the Linear Template Fit
+%applies, with the $\chi^2$ expression of eq.~\eqref{eq:chi2_nuisance}.
+%The effect of switching to log-normal uncertainties is small for
+%this analysis, as the relative uncertainties are well below 20\%
+%in all bins, where the two distributions become similar.
+

@@ -1,0 +1,82 @@
+
+
+% ---- Theory-variation table ----
+% Requires: \usepackage{booktabs}, \usepackage{longtable}, \usepackage{array}
+%
+% The table always spans exactly \linewidth: the first column is as wide as
+% the longest variation name, and the description column takes the remaining
+% space and wraps if needed.
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\ifdefined\TVnamewidth\else\newlength{\TVnamewidth}\fi
+\settowidth{\TVnamewidth}{\texttt{PDF\_[90901-90930]}}
+\ifdefined\TVheadwidth\else\newlength{\TVheadwidth}\fi
+\settowidth{\TVheadwidth}{Nuisance Parameter}
+\ifdim\TVheadwidth>\TVnamewidth \setlength{\TVnamewidth}{\TVheadwidth}\fi
+\begin{longtable}{@{}l|>{\raggedright\arraybackslash}p{\dimexpr\linewidth-\TVnamewidth-2\tabcolsep-\arrayrulewidth\relax}@{}}
+  \caption{Theory variations considered in the fit.}
+  \label{tab:nuisance_parameters_templates} \\
+  \toprule
+  Nuisance Parameter & Description \\
+  \midrule
+  \endfirsthead
+  \toprule
+  Nuisance Parameter & Description \\
+  \midrule
+  \endhead
+  \midrule
+  \multicolumn{2}{r}{\footnotesize\itshape Continued on next page} \\
+  \endfoot
+  \bottomrule
+  \endlastfoot
+  % --- Higher-order corrections ---
+  \texttt{NNLO\_tt}  & NNLO QCD reweighting uncertainty \\
+  \midrule
+  % --- tW interference ---
+  \texttt{DS}  & DR/DS overlap-removal scheme uncertainty \\
+  \midrule
+  % --- Top-quark modelling ---
+  \texttt{lineshape}    & Top-quark lineshape uncertainty \\
+  \texttt{bquark\_frag}  & $b$-quark fragmentation uncertainty \\
+  \midrule
+  % --- Colour reconnection ---
+  \texttt{CR2}  & Colour reconnection uncertainty \\
+  \texttt{CR1}  & \\
+  \midrule
+  % --- Tune ---
+  \texttt{A14Var1Down}  & A14 tune (Var1) uncertainty \\
+  \texttt{A14Var1Up}    & \\
+  \midrule
+  % --- Matching and parton shower ---
+  \texttt{recoilToTop}  & Top-quark recoil scheme uncertainty \\
+  \texttt{pthard}       & $p_{\mathrm{T}}^{\mathrm{hard}}$ uncertainty \\
+  \texttt{hdamp}        & $h_{\mathrm{damp}}$ uncertainty \\
+  \texttt{herwig}       & Parton-shower uncertainty \\
+  \midrule
+  % --- Radiation ---
+  \texttt{fsr\_scale\_down}  & FSR uncertainty \\
+  \texttt{fsr\_scale\_up}    & \\
+  \texttt{isr\_aS\_down}     & ISR uncertainty \\
+  \texttt{isr\_aS\_up}       & \\
+  \midrule
+  % --- Strong coupling ---
+  \texttt{aS\_down}  & $\alpha_{\mathrm{S}}$ uncertainty \\
+  \texttt{aS\_up}    & \\
+  \midrule
+  % --- Cross-section ---
+  \texttt{xsec\_down}  & Cross-section uncertainty \\
+  \texttt{xsec\_up}    & \\
+  \midrule
+  % --- Scales ---
+  \texttt{muR\_20\_muF\_20}  & $\mu_{\mathrm{r}}$ and $\mu_{\mathrm{f}}$ uncertainty \\
+  \texttt{muR\_20\_muF\_10}  & \\
+  \texttt{muR\_10\_muF\_20}  & \\
+  \texttt{muR\_10\_muF\_05}  & \\
+  \texttt{muR\_05\_muF\_10}  & \\
+  \texttt{muR\_05\_muF\_05}  & \\
+  \midrule
+  % --- PDF (30 eigenvector variations) ---
+  \texttt{PDF\_[90901-90930]}  & PDF uncertainty (30 eigenvector variations) \\
+\end{longtable}
+\endgroup
