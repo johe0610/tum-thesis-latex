@@ -28,7 +28,7 @@ The uncertainties are assumed to be normally distributed.
 One sided uncertainties are thus symmetrized.
 
 
-
+The top quark mass can be extracted from the shape of distributions, as well as from the overall normalization.
 
 
 The top quark mass $\mt$ is extracted from unfolded particle-level
@@ -213,6 +213,9 @@ enters the fit.
 Each shift vector $\mathbf{s}_{(l)}$ is assumed to be fully
 correlated across all bins of all fitted observables,
 reflecting the fact that a single underlying  uncertainty shifts all bins coherently.
+The covariance matrix $V$ can be decomposed in uncorrelated and uncorrelated components
+$V = V_\text{stat.} +\Sigma V_\text{uncorr.} +\Sigma V_\text{corr.}$.
+The fully correlated sources can be expressed with the shift vectors as $V_{(l)}^\text{corr.} = \boldsymbol{s_{(l)}} \boldsymbol{s_{(l)}}^T$.
 %The down variation is also computed and passed to the fit as an
 %external (non-fitted) uncertainty, which allows a post-fit
 %comparison to verify the symmetry assumption.
@@ -223,7 +226,8 @@ The generalised $\chi^2$ including nuisance parameters is
             - \hat{\mathbf{y}}(\mt)
             - \sum_l \epsilon_l\,\mathbf{s}_{(l)}
       \Bigr)^\mathrm{T}
-      \mathbb{V}^{-1}
+      %\mathbb{V}^{-1}
+      V^{-1}_\text{stat.}
       \Bigl(\boldsymbol{d}
             - \hat{\mathbf{y}}(\mt)
             - \sum_l \epsilon_l\,\mathbf{s}_{(l)}
@@ -262,12 +266,14 @@ where the generalized solution matrix $\mathcal{F}$ is
 \begin{equation}
     \mathcal{F} = \left(
     \begin{pmatrix} Y\tilde{\boldsymbol{m}} & S \end{pmatrix}^\mathrm{T}
-    \mathbb{V}^{-1}
+    %\mathbb{V}^{-1}
+    V^{-1}_\text{stat.}
     \begin{pmatrix} Y\tilde{\boldsymbol{m}} & S \end{pmatrix}
     +
     \begin{pmatrix} 0 & 0 \\ 0 & \mathbf{1}_l \end{pmatrix}\right)^{-1}
     \begin{pmatrix} Y\tilde{\boldsymbol{m}} & S \end{pmatrix}^\mathrm{T}
-    \mathbb{V}^{-1},
+    %\mathbb{V}^{-1},
+    V^{-1}_\text{stat.},
 \end{equation}
 with $S = \bigl(\mathbf{s}_{(1)}\;\cdots\;\mathbf{s}_{(l)}\bigr)$
 the matrix of shift vectors, and $\mathbf{1}_l$ the $l\times l$
@@ -276,8 +282,12 @@ The covariance matrix is propagated linearly to the best estimator $\hat{\alpha}
 \begin{equation}
     \hat{V}_{\hat{\alpha}} = \mathcal{F} V \mathcal{F}^T
 \end{equation}
-where $V$ can be decomposed like $V = V_\text{stat.} +\Sigma V_\text{uncorr.} +\Sigma V_\text{corr.}$ and the contribution of each source can be determined separately.
-Alternatively, fully correlated sources can be expressed as $V_{(l)}^\text{corr.} = \boldsymbol{s_{(l)}} \boldsymbol{s_{(l)}}^T$ and propagated as
+Since $V$ can be decomposed in individual contributions,
+%where $V$ can be decomposed like $V = V_\text{stat.} +\Sigma V_\text{uncorr.} +\Sigma V_\text{corr.}$ and the contribution of 
+each source can be evaluated separately.
+Alternatively, fully correlated sources can be 
+%expressed as $V_{(l)}^\text{corr.} = \boldsymbol{s_{(l)}} \boldsymbol{s_{(l)}}^T$ and
+propagated as
 \begin{equation}
     \boldsymbol{\sigma}_{\hat{\alpha}}^{(\boldsymbol{s}_{(l)})} = \mathcal{F}\,\mathbf{s}_{(l)}.
 \end{equation}
@@ -285,44 +295,31 @@ Each systematic uncertainty can be propagated individually,
 allowing a detailed study of the systematic uncertainty breakdown.
 
 % ============================================================
-\section{Observable and Input Data}
-% ============================================================
-Each observable is unfolded to particle level using
-TUnfold~\cite{TUnfold} and the resulting absolute differential
-cross sections $\mathrm{d}\sigma/\mathrm{d}x_k$ in units of pb are
-used as input to the fit.
-No normalisation to unity and no division by bin width is applied.
-The observables are concatenated bin-by-bin into a single data vector
-\begin{equation}
-    \boldsymbol{d} =
-    \begin{pmatrix}
-        \boldsymbol{d}^{(m_{\ell b})} \\
-        \boldsymbol{d}^{(m_{Wb})} \\
-        \boldsymbol{d}^{(m_{Wbb\ell})} \\
-        \boldsymbol{d}^{(y_W)}
-    \end{pmatrix},
-\end{equation}
-where each sub-vector $\boldsymbol{d}^{(k)}$ contains the cross section
-values in all retained bins of observable $k$.
-The outermost bins of some observables are removed to suppress
-edge effects from the unfolding; the retained bin ranges are
-listed in Table~\ref{tab:binranges}.
-
-% ============================================================
-\section{Templates}
+\section{Top mass templates}
 % ============================================================
 
-Signal templates are obtained from Monte Carlo simulations of
-$t\bar{t}$ production generated with the Sherpa\,3 event generator
+The templates for the fit are produced from ATLAS EVNT files with a Rivet routine
+which rebuilds the analysis chain. The results are particle level cross section
+distributions with the same object and observable definition and binning of the 
+distributions.
+The signal templates are obtained from MC simulations of
+\ttbar+\tW production generated with the \textsc{Powheg+Pythia}~8 event generator
 at six discrete values of the top quark mass:
 \begin{equation}
-    \dot{m}_{t,j} \in \{169,\;171,\;172.25,\;172.75,\;174,\;176\}
+    \dot{m}_{t,j} \in \{169,\;171,\;172,\;172.25,\;172.75,\;173,\;174,\;176\}
     \;\text{GeV}.
 \end{equation}
 For each reference mass $\dot{m}_{t,j}$, the same set of observables
-is evaluated and the resulting absolute cross section histograms are
-concatenated in the same order as the data, forming the template
-vector $\boldsymbol{y}_{(j)}$ of dimension $i$ (total number of bins).
+is evaluated and the resulting absolute cross section histograms
+%are
+%concatenated in the same order as the data, 
+form the template
+vector $\boldsymbol{y}_{(j)}$ of dimension $i$.
+
+In accordance to the treatment of the nominal \ttbar samples, the mass-varied samples are scaled by a global
+factor to reweight them to the NNLO+NLL inclusive cross section.
+The scaled \ttbar samples are combined with the corresponding \tW sample.
+The total cross sections and scale factors of the templates are summarized in table~\ref{tab:template_xsec}.
 
 The templates are scaled by a constant $k$-factor
 \begin{equation}
@@ -330,63 +327,115 @@ The templates are scaled by a constant $k$-factor
 \end{equation}
 which accounts for the difference in the total $t\bar{t}$ cross section
 between the data and the nominal MC sample used for the templates.
+
+\begin{table}[]
+    \centering
+    \caption{Summary of the total \ttbar and \tW cross sections for the 8 templates with varied top mass.
+    The NNLO $k$-factor is applied to the \ttbar samples before combining them with the \tW samples.
+    The last column lists the total cross section of the respective templates.}
+    \begin{tabular}{ccccc}
+        \hspace{1pt}\\
+        \toprule
+        $\dot{m}_t$ [GeV] & $\sigma_{\ttbar}$ [pb] & $\sigma_{\tW}$ [pb] & $k$-factor & $\sigma_\text{tot.}$ [pb]\\
+        \midrule
+            169	    & 436	& 76.0 & 1.143 & 575 \\
+            171	    & 413   & 73.7 & 1.143 & 546 \\
+            172	    & 402	& 72.5 & 1.143 & 532 \\
+            172.25	& 399   & 72.3 & 1.143 & 529 \\
+            172.75	& 394	& 71.7 & 1.143 & 522 \\
+            173	    & 391	& 71.4 & 1.143 & 519 \\
+            174	    & 381	& 70.3 & 1.142 & 506 \\
+            176	    & 361	& 68.2 & 1.142 & 481 \\
+        \bottomrule
+    \end{tabular}
+    \label{tab:template_xsec}
+\end{table}
+
+
 The scaled template vectors are assembled into the
-$i \times j$ template matrix
+$i \times j$ template matrix where $j = 8$ is the number of templates and each column is
+the cross section prediction in a bin $i$ at that reference mass.
+
 \begin{equation}
     Y =
     \begin{pmatrix}
         \boldsymbol{y}_{(169)} &
         \boldsymbol{y}_{(171)} &
+        \boldsymbol{y}_{(172)} &
         \boldsymbol{y}_{(172.25)} &
         \boldsymbol{y}_{(172.75)} &
+        \boldsymbol{y}_{(173)} &
         \boldsymbol{y}_{(174)} &
         \boldsymbol{y}_{(176)}
     \end{pmatrix},
 \end{equation}
-where $j = 6$ is the number of templates and each column is
-the concatenated cross section prediction at that reference mass.
+
+
+
+
 
 % ============================================================
-\section{Statistical Covariance Matrix of the Data}
+\section{Input data and correlations}
 % ============================================================
-
-The statistical uncertainty of the unfolded data is described by
-a full covariance matrix $V_{\mathrm{stat}}$, which is obtained
-directly from TUnfold~\cite{TUnfold} for each observable.
-For a single observable, the diagonal elements are the squared
-statistical uncertainties of the unfolded cross section in each
-bin, while the off-diagonal elements encode the bin-to-bin
-correlations introduced by the unfolding procedure.
-
-When multiple observables are fitted simultaneously, the
-block-diagonal structure is extended with off-diagonal blocks
-that encode the cross-observable statistical correlations.
-These correlations arise because the same data events contribute
-to the distributions of all observables.
-For observables $k$ and $k'$, the off-diagonal block element
-$(i,j)$ is estimated from detector-level distributions:
+The measured differential cross sections presented in section ...
+enter the fit in units of pb without dividing by the bin width.
+The number of bins $i$ entering the fit defines the dimension of the data vector $\boldsymbol{d}$.
+The fit setup is flexible and allows to exclude individual bins at the edges of the phase space
+where modeling uncertainties can become large.
+A simultaneous fit of bins across observables (e.g. $m_{bl}$ and $m_{bW}$) is also possible.
+Previous publications have shown that a combined fit can constrain uncertainty sources, leading to an
+overall reduced uncertainty on the top quark mass~\cite{CMS-TOP-20-008}.
+The data vector entering the fit simply concatenates the individual vectors $\boldsymbol{d}_1$ and $\boldsymbol{d}_2$ of observables 1 and 2
 \begin{equation}
-    \bigl[V_{\mathrm{stat}}\bigr]_{ik,\,jk'}
-    = \rho_{ij}^{\mathrm{det}}\,
-      \sigma_i^{\mathrm{unf},k}\,
-      \sigma_j^{\mathrm{unf},k'},
-    \label{eq:offdiag_cov}
+    \boldsymbol{d} =
+    \begin{pmatrix}
+        \boldsymbol{d}_{1} \\
+        \boldsymbol{d}_{2}
+    \end{pmatrix}.
 \end{equation}
-where $\sigma_i^{\mathrm{unf},k}$ is the statistical uncertainty
-of the unfolded cross section in bin $i$ of observable $k$, and
-$\rho_{ij}^{\mathrm{det}}$ is the correlation coefficient measured
-at detector level.
-This approximation transfers the detector-level correlation
-structure to the unfolded level using the unfolded uncertainties
-as the relevant scale.
-The full combined covariance matrix $V_{\mathrm{stat}}$ of
-dimension $i \times i$ (total bins across all observables) is
-passed to the LTF as the data statistical uncertainty and
-enters the fit as a constrained uncertainty.
+
+Since all observables are measured from the same dataset, 
+statistical correlations between bins of different observables 
+must be accounted for in the covariance matrix.
+The combined statistical covariance matrix has the block structure
+\begin{equation}
+    V =
+    \begin{pmatrix}
+        V_{11} & V_{12} \\
+        V_{12}^\mathrm{T} & V_{22}
+    \end{pmatrix},
+\end{equation}
+where $V_{11}$ ($n_1 \times n_1$) and $V_{22}$ ($n_2 \times n_2$)
+are the covariance matrices of each observable obtained directly
+from the unfolding.
+Their diagonal elements are $[V_{kk}]_{ii} = (\sigma_k^i)^2$,
+where $\sigma_k^i$ is the statistical uncertainty of the unfolded
+cross section in bin $i$ of observable $k$.
+Off-diagonal elements encode the bin-to-bin
+correlations introduced by the unfolding procedure.
+%Off-diagonal elements of $V_{11}$ and $V_{22}$ arise because the
+%unfolding redistributes statistical fluctuations across bins,
+%particularly in the presence of regularisation.
+The off-diagonal block $V_{12}$ ($n_1 \times n_2$) encodes the
+cross-observable correlations since both observables are measured from the same data.
+Since the observables are unfolded independently, the coefficients are not known on particle level.
+They are instead approximated by transferring the
+correlation structure measured at detector level to particle level:
+\begin{equation}
+    [V_{12}]_{ij} = \rho_{ij}\,\sigma_1^i\,\sigma_2^j,
+\end{equation}
+where $\rho_{ij}$ is the correlation coefficient between bin $i$
+of observable 1 and bin $j$ of observable 2 measured on detector
+level, and $\sigma_k^i$ are the unfolded statistical uncertainties.
+This approximation assumes that the correlation structure is
+preserved by the unfolding.
+
 
 % ============================================================
 \section{Template Uncertainties}
 % ============================================================
+
+\include{chapters/TopMass/fit_nuisance_params}
 
 In addition to uncertainties on the data, theoretical modelling
 uncertainties on the templates are accounted for.
@@ -415,6 +464,70 @@ all bins ($\rho=1$) and is propagated to the best estimator via
 eq.~\eqref{eq:master_nuisance}.
 The resulting uncertainty on $\mthat$ is obtained from
 eq.~(45) of Ref.~\cite{LTF}.
+
+Scale uncertainties
+
+The dependence on the scheme is thus an artifact of truncating the
+series at a finite order. In the scale-variation approach, the residual scheme differences
+are then exploited to provide an estimate of the theory uncertainty
+
+cannot be interpreted as a fully correlated
+uncertainty like the variation due to an ordinary parameter whose uncertainty is being
+propagated. In other words, Eq. (2.7) does not provide a correct parameterization of the x
+dependence of the missing higher-order terms, which however would be necessary to obtain
+the correct theory correlation structure in x
+
+considering a variety of different variations of all relevant scales in some fashion to obtain
+a variety of different results f˜k (x). The uncertainty estimate is then obtained by taking
+the envelope over all variations
+This is where we run afoul of the fundamental lack of correlations in the scale-variation
+approach.
+Since the underlying scales are unphysical
+parameters, the resulting variations ∆fk (x) do not correspond to well-defined fully cor-
+related uncertainty components or sources. Rather they merely provide different ways to
+probe the possible size of the total theory uncertainty. This is exactly why we take their
+envelope instead of adding them in quadrature.
+they do not correspond to well-defined uncertainty components
+Therefore, scanning over scale variations does not provide the necessary breakdown of the
+total uncertainty into uncertainty components
+
+\begin{table}[h]
+    \centering
+    \caption{Study on the propagation of scale uncertainties. The first and second column compare the direct propagation with the LTF formalism to an alternative approach where the uncertainties are removed from the fit and the fit is repeated with systematically shifted data. The uncertainties are obtained from fitting the $m_{bl}$ distribution.}
+    \begin{tabular}{ccc}
+        \hspace{1pt}\\
+        \toprule
+        $\sigma_\text{dir.}$ & $\sigma_\text{refit}$ & $\frac{ \sigma_\text{dir.}-\sigma_\text{refit}}{\sigma_\text{dir.}}$ \\ \midrule
+         -0.13 & -0.15 & -0.15 \\
+         -0.28 & -0.33 & -0.18 \\
+         -0.78 & -0.97 & -0.24 \\
+         -1.09 & -1.40 & -0.28 \\
+         -1.56 & -2.08 & -0.33 \\
+         -1.71 & -2.32 & -0.36 \\
+         \bottomrule
+    \end{tabular}
+    \label{tab:study_scale_mbl}
+\end{table}
+
+\begin{table}[h]
+    \centering
+    \caption{Study on the propagation of scale uncertainties. The first and second column compare the direct propagation with the LTF formalism to an alternative approach where the uncertainties are removed from the fit and the fit is repeated with systematically shifted data.
+    The uncertainties are obtained from fitting the simultaneous fit of the four observbles $m_{bl}$, $m_{bW}$, $m(Wbbl)$ and $y(W)$.}
+    \begin{tabular}{ccc}
+        \hspace{1pt}\\
+        \toprule
+        $\sigma_\text{dir.}$ & $\sigma_\text{refit}$ & $\frac{ \sigma_\text{dir.}-\sigma_\text{refit}}{\sigma_\text{dir.}}$ \\ \midrule
+        -0,02   & -0,10	& -4.00 \\
+        0,03	& -0,04	& 2,33 \\
+        0,05	& 0	    & 1 \\
+        0,03	& 0,03	& 0 \\
+         0	   & 0,04  & - \\
+        -0,03   & 0,03	& 2 \\
+         \bottomrule
+    \end{tabular}
+    \label{tab:study_scale_mbl_mbw_y_ptw}
+\end{table}
+
 
 % ============================================================
 \section{Normalisation Uncertainty}
@@ -452,22 +565,22 @@ minimisation using
 allowing a comparison between the LTF-propagated total
 uncertainty and the pre-computed envelopes.
 
-% ============================================================
-\section{Gaussian Uncertainty Mode}
-% ============================================================
-
-The fit is configured to use Gaussian (absolute) uncertainties,
-i.e.\ \texttt{UseLogNormalUncertainties(false)}.
-In this mode the standard formulation of the Linear Template Fit
-applies, with the $\chi^2$ expression of eq.~\eqref{eq:chi2_nuisance}.
-The effect of switching to log-normal uncertainties is small for
-this analysis, as the relative uncertainties are well below 20\%
-in all bins, where the two distributions become similar.
+%% ============================================================
+%\section{Gaussian Uncertainty Mode}
+%% ============================================================
+%
+%The fit is configured to use Gaussian (absolute) uncertainties,
+%i.e.\ \texttt{UseLogNormalUncertainties(false)}.
+%In this mode the standard formulation of the Linear Template Fit
+%applies, with the $\chi^2$ expression of eq.~\eqref{eq:chi2_nuisance}.
+%The effect of switching to log-normal uncertainties is small for
+%this analysis, as the relative uncertainties are well below 20\%
+%in all bins, where the two distributions become similar.
 
 % ============================================================
 \section*{Summary of Notation}
 % ============================================================
-
+Drop this table or move to the appendix
 \begin{table}[h]
 \centering
 \begin{tabular}{lll}
@@ -483,8 +596,8 @@ $M$ & $j \times 2$ & Regression design matrix \\
 $M^+$ & $2 \times j$ & Moore--Penrose pseudoinverse of $M$ \\
 $\bar{\boldsymbol{m}}$ & $j \times 1$ & First row of $M^{+\mathrm{T}}$ (intercept weights) \\
 $\tilde{\boldsymbol{m}}$ & $j \times 1$ & Second row of $M^{+\mathrm{T}}$ (slope weights) \\
-$V$, $W = V^{-1}$ & $i \times i$ & Data covariance matrix and its inverse \\
-$\mathbb{V}$, $\mathbb{W} = \mathbb{V}^{-1}$ & $i \times i$ & Covariance matrix excluding correlated shifts \\
+$V$ & $i \times i$ & Data covariance matrix\\
+$V_\text{stat.}$ & $i \times i$ & Covariance matrix excluding correlated shifts \\
 $F$ & $1 \times i$ & LTF solution matrix (no nuisance parameters) \\
 $\mathcal{F}$ & $(1{+}l) \times i$ & Generalised solution matrix (with nuisance parameters) \\
 $\mathbf{s}_{(l)}$ & $i \times 1$ & Shift vector of systematic uncertainty $l$ \\
@@ -493,7 +606,7 @@ $\epsilon_l$ & scalar & Nuisance parameter for uncertainty $l$ \\
 $\mthat$ & scalar & Best estimator of $\mt$ \\
 $\sigma_{\mthat}$ & scalar & Uncertainty on best estimator \\
 $i$ & --- & Total number of bins across all observables \\
-$j = 6$ & --- & Number of templates \\
+$j = 8$ & --- & Number of templates \\
 $l$ & --- & Number of systematic uncertainty sources \\
 \bottomrule
 \end{tabular}

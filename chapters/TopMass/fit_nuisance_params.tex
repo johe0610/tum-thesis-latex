@@ -1,0 +1,92 @@
+% ---- Merged nuisance-parameter table ----
+% Requires: \usepackage{booktabs}, \usepackage{longtable}
+\begin{longtable}{l|l}
+  \caption{Nuisance parameters considered in the fit.}
+  \label{tab:nuisance_parameters} \\
+  \toprule
+  Nuisance Parameter & Description \\
+  \midrule
+  \endfirsthead
+  \toprule
+  Nuisance Parameter & Description \\
+  \midrule
+  \endhead
+  \midrule
+  \multicolumn{2}{r}{\footnotesize\itshape Continued on next page} \\
+  \endfoot
+  \bottomrule
+  \endlastfoot
+  % --- Electrons / photons ---
+  \texttt{EG\_RESOLUTION\_ALL}                          & Energy resolution uncertainty \\
+  \texttt{EG\_SCALE\_ALL}                               & Energy scale uncertainty \\
+  \texttt{EG\_SCALE\_AF2}                               & \\
+  \texttt{EL\_EFF\_ID\_TOTAL\_1NPCOR\_PLUS\_UNCOR}         & ID efficiency uncertainty \\
+  \texttt{EL\_EFF\_Iso\_TOTAL\_1NPCOR\_PLUS\_UNCOR}        & Isolation efficiency uncertainty \\
+  \texttt{EL\_EFF\_Reco\_TOTAL\_1NPCOR\_PLUS\_UNCOR}       & Reconstruction efficiency uncertainty \\
+  \texttt{EL\_EFF\_Trigger\_TOTAL\_1NPCOR\_PLUS\_UNCOR}    & Trigger efficiency uncertainty \\
+  \texttt{EL\_EFF\_TriggerEff\_TOTAL\_1NPCOR\_PLUS\_UNCOR} & Trigger scale-factor uncertainty \\
+  \midrule
+  % --- Muons ---
+  \texttt{MUON\_SAGITTA\_DATASTAT}         & Energy scale uncertainty \\
+  \texttt{MUON\_SAGITTA\_RESBIAS}          & \\
+  \texttt{MUON\_EFF\_Iso\_STAT}            & Isolation efficiency uncertainty \\
+  \texttt{MUON\_EFF\_Iso\_SYS}             & \\
+  \texttt{MUON\_EFF\_Reco\_STAT}           & Reconstruction efficiency uncertainty \\
+  \texttt{MUON\_EFF\_Reco\_SYS}            & \\
+  \texttt{MUON\_EFF\_TTVA\_STAT}           & Track-to-vertex association efficiency uncertainty \\
+  \texttt{MUON\_EFF\_TTVA\_SYS}            & \\
+  \texttt{MUON\_EFF\_BADMUON\_SYS}         & Bad muon veto efficiency uncertainty \\
+  \texttt{MUON\_EFF\_TrigStatUncertainty}  & Trigger efficiency uncertainty \\
+  \texttt{MUON\_EFF\_TrigSystUncertainty}  & \\
+  \midrule
+  % --- Jets ---
+  \texttt{JET\_EffectiveNP\_Detector[1-2]}                 & Energy scale uncertainty \\
+  \texttt{JET\_EffectiveNP\_Mixed[1-3]}                    & \\
+  \texttt{JET\_EffectiveNP\_modeling[1-4]}                 & \\
+  \texttt{JET\_EffectiveNP\_Statistical[1-6]}              & \\
+  \texttt{JET\_EtaIntercalibration\_modeling}              & \\
+  \texttt{JET\_EtaIntercalibration\_NonClosure\_2018data}  & \\
+  \texttt{JET\_EtaIntercalibration\_NonClosure\_highE}     & \\
+  \texttt{JET\_EtaIntercalibration\_NonClosure\_negEta}    & \\
+  \texttt{JET\_EtaIntercalibration\_NonClosure\_posEta}    & \\
+  \texttt{JET\_EtaIntercalibration\_TotalStat}             & \\
+  \texttt{JET\_Flavor\_Composition\_prop}                  & \\
+  \texttt{JET\_Flavor\_Response\_prop}                     & \\
+  \texttt{JET\_Pileup\_OffsetMu}                           & \\
+  \texttt{JET\_Pileup\_OffsetNPV}                          & \\
+  \texttt{JET\_Pileup\_PtTerm}                             & \\
+  \texttt{JET\_Pileup\_RhoTopology}                        & \\
+  \texttt{JET\_PunchThrough\_MC16}                         & \\
+  \texttt{JET\_JER\_EffectiveNP\_[1-12]}                   & Energy resolution uncertainty \\
+  \texttt{JET\_JER\_DataVsMC\_MC16}                        & \\
+  \texttt{JET\_JvtEfficiency}                              & JVT efficiency uncertainty \\
+  \midrule
+  % --- Flavour tagging ---
+  \texttt{FT\_EFF\_Eigen\_B\_[0-8]}             & $b$-jets efficiency component uncertainty \\
+  \texttt{FT\_EFF\_Eigen\_C\_[0-3]}             & $c$-jets efficiency component uncertainty \\
+  \texttt{FT\_EFF\_Eigen\_Light\_[0-3]}         & Light-jets efficiency component uncertainty \\
+  \texttt{FT\_EFF\_extrapolation}               & Extrapolation on high-$p_{\mathrm{T}}$ jets uncertainty \\
+  \texttt{FT\_EFF\_extrapolation\_from\_charm}  & Extrapolation on $\tau$-jets uncertainty \\
+  \midrule
+  % --- Missing transverse momentum (soft term) ---
+  \texttt{MET\_SoftTrk\_Scale}     & Momentum scale uncertainty \\
+  \texttt{MET\_SoftTrk\_ResoPerp}  & Momentum resolution uncertainty \\
+  \texttt{MET\_SoftTrk\_ResoPara}  & \\
+  \midrule
+  % --- Signal theory ---
+  \texttt{THEORY\_SCALE\_FACTORISATION\_signal}   & $\mu_{\mathrm{f}}$ uncertainty \\
+  \texttt{THEORY\_SCALE\_RENORMALISATION\_signal} & $\mu_{\mathrm{r}}$ uncertainty \\
+  \texttt{THEORY\_ISR\_signal}                    & ISR uncertainty \\
+  \texttt{THEORY\_FSR\_signal}                    & FSR uncertainty \\
+  \midrule
+  % --- W+jets theory ---
+  \texttt{THEORY\_CROSS\_SECTION\_Wjets}     & Cross-section uncertainty \\
+  \texttt{THEORY\_SCALE\_COMBINED\_Wjets}    & Scales uncertainties \\
+  \texttt{THEORY\_PDF4LHC\_VARIATION\_Wjets} & Choice of PDF set uncertainty \\
+  \texttt{THEORY\_EWK\_Wjets}                & Electroweak correction uncertainty \\
+  \midrule
+  % --- Multiboson theory ---
+  \texttt{THEORY\_SCALE\_COMBINED\_multiboson\_noW}    & Scales uncertainties \\
+  \texttt{THEORY\_PDF4LHC\_VARIATION\_multiboson\_noW} & Choice of PDF set uncertainty \\
+  \texttt{THEORY\_EWK\_multiboson\_noW}                & Electroweak correction uncertainty \\
+\end{longtable}
