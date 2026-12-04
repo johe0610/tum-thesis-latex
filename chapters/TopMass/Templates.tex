@@ -159,8 +159,8 @@ Table~\ref{tab:nuisance_parameters_sys} provides a summary of all correlated unc
 \section{Modeling uncertainties}
 % ============================================================
 
-In addition to uncertainties on the data, theoretical modeling
-uncertainties on the templates are accounted for.
+The templates employed in the fit depend on a choice of modeling parameters
+with associated uncertainties.
 These include parton shower variations (PS), strong coupling
 variations ($\alpha_s$), initial- and final-state radiation
 variations (ISR, FSR), $h_{\mathrm{damp}}$ variations, 
@@ -168,10 +168,10 @@ PDF uncertainties,
 color reconnection models, $b$-quark fragmentation, and
 alternative event generators.
 For each such source $l$ and each bin $i$, an absolute shift
-$\Delta Y_{ij}$ is computed as the difference between the
-template value under the variation and the nominal template.
+is computed as the difference between the
+template value under the variation and the nominal template with $\dot{m}_t = 172.5 \GeV$.
 
-The same shift vector is applied to all template mass values,
+The same shift vector is applied to all templates,
 reflecting the assumption that these modeling uncertainties
 are independent of $\mt$.
 Each template uncertainty is treated as fully correlated across
@@ -179,39 +179,40 @@ all bins and is propagated to the best estimator via
 eq.~\eqref{eq:fit_sys_final}.
 The fit treats the sources as \textit{unconstrained}.
 They do not enter the solution matrix $\mathcal{F}$ in
-eq.~\eqref{eq:solution_matrix} and not nuisance parameter
+eq.~\eqref{eq:solution_matrix} and no nuisance parameter
 is introduced, since these uncertainties cannot be constrained 
 by the data.
+Instead, every component is propagated through the fit with the
+matrix $\mathcal{F}$ determined from the data uncertainties.
+
+The template error model follows the recommendations given in 
+ref.~\cite{PmgTopProcesses}.
+MC model parameter variations are performed analogously to the
+description in section ...
 
 
-Recommendations are given in ref.~\cite{} and table summarizes all
-considered modeling uncertainties.
 
 Scale uncertainties
 
-The dependence on the scheme is thus an artifact of truncating the
-series at a finite order. In the scale-variation approach, the residual scheme differences
-are then exploited to provide an estimate of the theory uncertainty
+The uncertainty arising from the scale choice is an artifact of truncating the expansion series at a finite order in $\alpha_S$.
+A seven-point scale variation is performed to estimate the residual
+scale dependence. 
+The underlying scales are unphysical
+parameters and the resulting variations do not correspond to well-defined fully correlated uncertainty components.
+They merely provide different ways to
+probe the possible size of the total theory uncertainty. 
+Therefore, the envelope is taken to estimate the uncertainty
+on the cross section, instead of adding the variations in quadrature.
+How this uncertainty should be propagated in a fit to extract
+physical parameters from measured cross sections is a topic
+of debate~\cite{cridge2025theoryuncertaintiesextractionalphas}.
 
-cannot be interpreted as a fully correlated
-uncertainty like the variation due to an ordinary parameter whose uncertainty is being
-propagated. In other words, Eq. (2.7) does not provide a correct parameterization of the x
-dependence of the missing higher-order terms, which however would be necessary to obtain
-the correct theory correlation structure in x
+Instead of taking the envelope on cross section level, this setup
+propagates the individual scale variations. 
+Only the largest uncertainty is kept for the final result, following the procedure outlined in~\cite{Garzelli_2024}.
 
-considering a variety of different variations of all relevant scales in some fashion to obtain
-a variety of different results f˜k (x). The uncertainty estimate is then obtained by taking
-the envelope over all variations
-This is where we run afoul of the fundamental lack of correlations in the scale-variation
-approach.
-Since the underlying scales are unphysical
-parameters, the resulting variations ∆fk (x) do not correspond to well-defined fully cor-
-related uncertainty components or sources. Rather they merely provide different ways to
-probe the possible size of the total theory uncertainty. This is exactly why we take their
-envelope instead of adding them in quadrature.
-they do not correspond to well-defined uncertainty components
-Therefore, scanning over scale variations does not provide the necessary breakdown of the
-total uncertainty into uncertainty components
+One can also just drop them if they are small~\cite{coopersarkar2020simultaneousextractionalphasmt} in the case of normalized cross sections.
+
 
 \begin{table}[h]
     \centering
@@ -250,6 +251,8 @@ total uncertainty into uncertainty components
     \label{tab:study_scale_mbl_mbw_y_ptw}
 \end{table}
 
+Table~\ref{tab:nuisance_parameters_templates} lists all
+modeling uncertainties considered in the fit.
 \input{chapters/TopMass/fit_modeling_parameters}
 
 
