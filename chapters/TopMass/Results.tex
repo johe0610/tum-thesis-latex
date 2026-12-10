@@ -1,4 +1,58 @@
 \section{Results of the fit}
 \label{sec:TopMassResult}
 
-Present competitive top mass results.
+Figure~\ref{fig:fit_linear_bins} shows the cross section in individual bins of $m_{bl}$ as a function of the absolute cross section 
+predicted by the simulation with different reference top mass values.
+The pseudo-data were generated with $m_t = 172.5 \GeV$ and are decorated with the statistical uncertainties of the measured data points.
+The top mass value obtained from the fit $\hat{m}_t^\text{pseudo}$ coincides with the true value within statistical uncertainties
+$\hat{m}_t^\text{pseudo} = 172.48 \pm 0.23~\text{(stat.)} \GeV$.
+
+The template points include statistical uncertainties. Modeling uncertainties are not shown on the plot.
+It can be observed that the statistical uncertainties
+of the templates in each $m_{bl}$ bin are of comparable size, justifying the approximation in 
+eq.~\eqref{eq:cancellation_of_stats}.
+
+A linear and a quadratic fit is performed in each individual bin.
+As a reminder, the linear extrapolation is performed implicitly in the LTF.
+The fit shown here was performed in retrospect and the extracted parameters do not enter the LTF explicitly.
+
+In the vicinity of the expected fit result, a linear dependence of the cross section can be observed
+in each $m_{bl}$ bin. The first and last template ($\dot{m}_t = 169, 176 \GeV$) are excluded from the linear
+fit, since the linear approximation breaks down in that regime.
+Only the six central values contribute. This is represented by the solid line, while the dashed line
+extrapolates the linear fit.
+The quadratic fit provides a good description of the mass dependence in the entire range.
+
+The last panel shows the distribution of $\chi^2$ values obtained from the linear fit of the
+17 $m_{bl}$ bins. The $\chi^2$ distribution fitted to the obtained values
+\begin{equation}
+    f(\chi^2;k) \propto \frac{\left(\chi^2\right)^{k/2-1}~e^{-\chi^2/2}}{2^{k/2} \Gamma(k/2)}
+\end{equation}
+returns $k = 4.11 \pm 0.62$, agreeing with the number of degrees of freedom $ndf = 4$,
+confirming the validity of the linear approximation.
+
+Summarizing this study, it was demonstrated
+that linearity does not hold when including the templates with $\dot{m}_t = 169, 176 \GeV$.
+These will be excluded from the fit.
+The templates at the other reference values fulfill the linearity requirement introduced in
+eq.~\eqref{eq:linearity}.
+
+
+\begin{figure}[p]
+  \centering
+  \foreach \i in {0,...,17}{%
+    \pgfmathtruncatemacro{\pg}{14 + \i}%
+    \pgfmathtruncatemacro{\col}{mod(\i,4)}%
+    \includegraphics[page=\pg,
+                     trim=1cm 2cm 8cm 0, clip,
+                     width=0.24\textwidth,
+                     height=0.16\textheight,
+                     keepaspectratio]{figures/MassFit/fit_mbl_bins.pdf}%
+    \ifnum\col=3 \par\medskip\else\hspace{0.01\textwidth}\fi
+  }\par
+  \caption{Linear fit of the template cross sections in bins of $m_{bl}$ compared to a quadratic model. 
+  The pseudo-data point was obtained with $m_t = 172.5 \GeV$, the statistical error bar shown in black is that of the actual data. Only statistical uncertainties are shown for the templates. The linear fit excludes the first and last template point, since the linear approximation breaks down. This is indicates by the dashed line. The last plot shows the distribution of $\chi^2$ obtained from the linear fit. The fitted $\chi^2$ distribution is in agreement with the number of free parameters in the linear fit $ndf = 4$.}
+  \label{fig:fit_linear_bins}
+\end{figure}
+
+
