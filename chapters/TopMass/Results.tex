@@ -6,7 +6,12 @@ predicted by the simulation with different reference top mass values.
 The pseudo-data were generated with $m_t = 172.5 \GeV$ and are decorated with the statistical uncertainties of the measured data points.
 The top mass value obtained from the fit $\hat{m}_t^\text{pseudo}$ coincides with the true value within statistical uncertainties
 $\hat{m}_t^\text{pseudo} = 172.48 \pm 0.23~\text{(stat.)} \GeV$.
-
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=\linewidth, page=1]{figures/MassFit/fit_mbl_bins.pdf}
+    \caption{Absolute cross section. Pseudo data and templates $m_{bl}$ distribution. Stat. uncertainties only.}
+    \label{fig:mbl_pseudo}
+\end{figure}
 The template points include statistical uncertainties. Modeling uncertainties are not shown on the plot.
 It can be observed that the statistical uncertainties
 of the templates in each $m_{bl}$ bin are of comparable size, justifying the approximation in 
@@ -44,7 +49,7 @@ eq.~\eqref{eq:linearity}.
     \pgfmathtruncatemacro{\pg}{14 + \i}%
     \pgfmathtruncatemacro{\col}{mod(\i,4)}%
     \includegraphics[page=\pg,
-                     trim=1cm 2cm 8cm 0, clip,
+                     trim=1cm 2cm 6cm 0, clip,
                      width=0.24\textwidth,
                      height=0.16\textheight,
                      keepaspectratio]{figures/MassFit/fit_mbl_bins.pdf}%
@@ -56,3 +61,16 @@ eq.~\eqref{eq:linearity}.
 \end{figure}
 
 
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=\linewidth]{figures/MassFit/mbl_fit_bins_4_17.pdf}
+    \caption{Absolute cross section. Pseudo data and templates $m_{bl}$ distribution. Stat. uncertainties only.}
+    \label{fig:mbl_binranges}
+\end{figure}
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=\linewidth]{figures/MassFit/all_fit_bins.pdf}
+    \caption{Absolute cross section. Pseudo data and templates $m_{bl}$ distribution. Stat. uncertainties only.}
+    \label{fig:all_binranges}
+\end{figure}
