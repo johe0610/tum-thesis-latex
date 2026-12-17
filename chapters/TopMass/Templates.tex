@@ -90,12 +90,12 @@ where modeling uncertainties can become large.
 A simultaneous fit of bins across observables (e.g. $m_{bl}$ and $m_{bW}$) is also possible.
 Previous publications have shown that a combined fit can constrain uncertainty sources, leading to an
 overall reduced uncertainty on the top quark mass~\cite{CMS-TOP-20-008}.
-The data vector entering the fit simply concatenates the individual vectors $\boldsymbol{d}_1$ and $\boldsymbol{d}_2$ of observables 1 and 2
+The data vector entering the fit simply concatenates the individual vectors $\boldsymbol{d}_a$ and $\boldsymbol{d}_b$ of observables $a$ and $b$
 \begin{equation}
     \boldsymbol{d} =
     \begin{pmatrix}
-        \boldsymbol{d}_{1} \\
-        \boldsymbol{d}_{2}
+        \boldsymbol{d}_{a} \\
+        \boldsymbol{d}_{b}
     \end{pmatrix}.
 \end{equation}
 
@@ -114,12 +114,12 @@ has the block structure
 \begin{equation}
     V =
     \begin{pmatrix}
-        V_{11} & V_{12} \\
-        V_{12}^\mathrm{T} & V_{22}
+        V_{a} & V_{ab} \\
+        V_{ab}^\mathrm{T} & V_{b}
     \end{pmatrix},
 \end{equation}
-where $V_{11}$ ($n_1 \times n_1$) and $V_{22}$ ($n_2 \times n_2$)
-are the covariance matrices of the individual observables
+where $V_{a}$ and $V_{b}$
+are the covariance matrices of the individual observables obtained from TUnfold.
 Their diagonal elements are $[V_{kk}]_{ii} = (\sigma_k^i)^2$,
 where $\sigma_k^i$ is the statistical uncertainty of the unfolded
 cross section in bin $i$ of observable $k$.
@@ -139,6 +139,130 @@ of observable 1 and bin $j$ of observable 2 measured on detector
 level, and $\sigma_k^i$ are the unfolded statistical uncertainties.
 This approximation assumes that the correlation structure is
 preserved by the unfolding.
+
+
+\section{Setup and notation}
+ 
+Two observables $a$ and $b$ are measured on the same events and unfolded
+separately to particle level with TUnfold. For a fixed regularisation strength
+$\tau$ the unfolding is a linear map from the detector-level spectra $y_a, y_b$
+to the particle-level results $x_a, x_b$:
+\begin{equation}
+  x_a = A_a\,y_a + c_a,\qquad x_b = A_b\,y_b + c_b,\qquad
+  A_k = \frac{\partial x_k}{\partial y_k}.
+\end{equation}
+The (statistical) covariance matrices of the unfolded results are
+\begin{equation}
+  V_a = A_a\,N_a\,A_a^T,\qquad V_b = A_b\,N_b\,A_b^T,
+\end{equation}
+where $N_a=\mathrm{diag}(n_{a,i})$ and $N_b=\mathrm{diag}(n_{b,j})$ are the
+Poisson covariances of the detector-level bin contents. Because each event
+enters both $y_a$ and $y_b$, the detector-level spectra are correlated. Their
+cross-covariance is estimated from the two-dimensional histogram of
+(reco bin of $a$, reco bin of $b$):
+\begin{equation}
+  \mathrm{Cov}(y_{a,i},y_{b,j}) \approx N_{ij}
+  \quad\Big(\text{or } \textstyle\sum w^2 \text{ for weighted events}\Big).
+\end{equation}
+The corresponding detector-level correlation coefficients are
+\begin{equation}
+  \rho^{\mathrm{det}}_{ij} = \frac{N_{ij}}{\sqrt{n_{a,i}\,n_{b,j}}}.
+\end{equation}
+The goal is the full covariance matrix of $x=(x_a,x_b)$:
+\begin{equation}
+  V = \begin{pmatrix} V_a & V_{ab}\\ V_{ab}^T & V_b \end{pmatrix}.
+\end{equation}
+The exact statistical cross block follows from linear error propagation:
+\begin{equation}
+  V_{ab} = A_a\,N\,A_b^T .
+  \label{eq:exact}
+\end{equation}
+ 
+\section{Original approach and why it is wrong}
+ 
+The original idea was to keep the detector-level correlation coefficients and
+scale them with the unfolded uncertainties:
+\begin{equation}
+  V_{ab,ij} \stackrel{?}{=} \rho^{\mathrm{det}}_{ij}\,\sqrt{V_{a,ii}\,V_{b,jj}} .
+  \label{eq:naive}
+\end{equation}
+This assumes that correlation coefficients are unchanged by unfolding. That is
+only true if $A_a$ and $A_b$ are diagonal (bin-by-bin correction, no
+migrations). In general each unfolded bin is a linear combination of many
+detector-level bins. Migrations, efficiency corrections and regularisation mix
+bins and typically introduce anticorrelations between neighbouring bins, so the
+correlation structure at particle level differs from that at detector level.
+ 
+\paragraph{Counterexample.} Take $b=a$, i.e.\ the same observable unfolded
+twice. At detector level every event falls in the same bin for both, so
+$\rho^{\mathrm{det}}=\mathbb{1}$, and Eq.~\eqref{eq:naive} gives
+$V_{ab}=D\equiv\mathrm{diag}(V_a)$. The true result is $V_{ab}=V_a$, including
+its off-diagonal elements. The constructed matrix is
+\begin{equation}
+  V^{\mathrm{naive}} = \begin{pmatrix} V_a & D\\ D & V_a \end{pmatrix}.
+\end{equation}
+ 
+A matrix is a valid covariance matrix only if it is positive semi-definite,
+\begin{equation}
+  z^T V z = \mathrm{Var}(z\cdot x) \ge 0 \quad \text{for all } z,
+\end{equation}
+so a single vector $z$ with $z^TVz<0$ proves that $V$ is invalid. A natural
+test vector is $z=(u,-u)$, which corresponds to the difference
+$u\cdot x_a - u\cdot x_b$. For $b=a$ this difference is identically zero, so its
+variance must vanish. Using the block structure,
+\begin{equation}
+  z^T V z = u^T V_a u - u^T V_{ab} u - u^T V_{ab}^T u + u^T V_b u .
+\end{equation}
+With the true block $V_{ab}=V_a$ this gives $0$, as required. With the naive
+block $V_{ab}=D$ it gives
+\begin{equation}
+  z^T V^{\mathrm{naive}} z = 2\,u^T (V_a - D)\,u .
+\end{equation}
+The matrix $V_a-D$ has a vanishing diagonal and therefore zero trace, so its
+eigenvalues sum to zero. If any off-diagonal element of $V_a$ is non-zero, some
+eigenvalues are negative, and choosing $u$ along such an eigenvector gives
+$z^TV^{\mathrm{naive}}z<0$.
+ 
+ 
+\section{Improved approximation}
+ 
+The approximation keeps the detector-level correlation matrix but replaces the
+element-wise square roots $\sqrt{V_{ii}}$ with the symmetric matrix square
+root:
+\begin{equation}
+  \boxed{\,V_{ab} \approx V_a^{1/2}\,\rho^{\mathrm{det}}\,V_b^{1/2}\,}
+  \label{eq:approx}
+\end{equation}
+ 
+\paragraph{Matrix square root.} With the eigendecomposition
+$V = Q\Lambda Q^T$, where the columns of $Q$ are the orthonormal eigenvectors
+and $\Lambda=\mathrm{diag}(\lambda_1,\dots,\lambda_n)$ contains the eigenvalues,
+\begin{equation}
+  V^{1/2} = Q\,\Lambda^{1/2}\,Q^T,\qquad
+  \Lambda^{1/2}=\mathrm{diag}\big(\sqrt{\lambda_1},\dots,\sqrt{\lambda_n}\big),
+\end{equation}
+which satisfies $V^{1/2}V^{1/2}=Q\Lambda^{1/2}Q^TQ\Lambda^{1/2}Q^T=V$. The square
+root acts on the eigenvalues, not on the matrix elements. For a covariance matrix
+all $\lambda_i\ge0$; tiny negative values from rounding are set to zero.
+ 
+\paragraph{Positive semi-definiteness.} The full matrix factorises as
+\begin{equation}
+  V = \begin{pmatrix} V_a^{1/2} & 0\\ 0 & V_b^{1/2} \end{pmatrix}
+      \begin{pmatrix} \mathbb{1} & \rho^{\mathrm{det}}\\
+                      \rho^{\mathrm{det}\,T} & \mathbb{1} \end{pmatrix}
+      \begin{pmatrix} V_a^{1/2} & 0\\ 0 & V_b^{1/2} \end{pmatrix}.
+\end{equation}
+The middle matrix is the full detector-level correlation matrix of
+$(y_a,y_b)$. Its diagonal blocks are unit matrices because bins of one
+observable are independent Poisson counts. Being a genuine correlation matrix,
+it is positive semi-definite, and hence so is $V$. Negative eigenvalues cannot
+occur.
+
+
+
+
+
+
 
 
 % ============================================================
